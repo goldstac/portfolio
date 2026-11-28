@@ -22,6 +22,7 @@
   "menuColor": "default",
   "menuAccent": "subtle",
   "registries": {
-    "@akoder": "https://akoder.xyz/r/{name}.json"
+    "@akoder": "https://akoder.xyz/r/{name}.json",
+    "@beui": "https://beui.dev/r/{name}.json"
   }
 }

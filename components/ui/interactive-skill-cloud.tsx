@@ -344,7 +344,7 @@ function PhysicsLayer({
         ref={pointerRef}
         className="absolute inset-0 z-10 h-full w-full cursor-grab active:cursor-grabbing"
       />
-      {/* DOM pills — rendered here, moved by physics, inert to events.
+      {/* DOM pills: rendered here, moved by physics, inert to events.
           The overlay above them owns pointer input. */}
       <div className="pointer-events-none absolute inset-0 z-0">
         {items.map((item) => {

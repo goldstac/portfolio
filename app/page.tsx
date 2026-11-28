@@ -1,27 +1,10 @@
-import {
-  ArrowUpRight,
-  Atom,
-  AtSign,
-  Braces,
-  Database,
-  Globe,
-  Layers,
-  MapPin,
-  PenTool,
-  Triangle,
-  Wind,
-  Zap,
-} from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowUpRight, AtSign, Link2, MapPin } from "lucide-react";
+import { GithubIcon } from "@/components/github-icon";
+import { ContactChannels, type ContactChannelItem } from "@/components/ui/contact-channels";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -29,244 +12,355 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
 import { Separator } from "@/components/ui/separator";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { GitHubCalendar } from "@/components/ui/github-map";
-import {
-  InteractiveSkillCloud,
-  type SkillCloudItem,
-} from "@/components/ui/interactive-skill-cloud";
+import { AnimatedNumber } from "@/components/motion/animated-number";
+import { TextReveal } from "@/components/motion/text-reveal";
+import { ThemeToggle } from "@/components/motion/theme-toggle";
+import { CommandPalette } from "@/components/command-palette";
+import { LocalClock } from "@/components/local-clock";
+import { ScrollProgress } from "@/components/scroll-progress";
+import { StackPanel } from "@/components/stack-panel";
+import { WorkExplorer } from "@/components/work-explorer";
 import {
   contributionTotal,
   githubContributions,
   newRepositoryCount,
 } from "@/lib/github-contributions";
+import { repositoryCount, repositories } from "@/lib/repositories";
 import { cn } from "@/lib/utils";
 
-const stack: SkillCloudItem[] = [
-  { id: "nextjs", name: "Next.js", icon: <Triangle className="size-3.5" />, accent: "#a1a1aa" },
-  { id: "react", name: "React", icon: <Atom className="size-3.5" />, accent: "#61dafb" },
-  { id: "typescript", name: "TypeScript", icon: <Braces className="size-3.5" />, accent: "#60a5fa" },
-  { id: "tailwind", name: "Tailwind", icon: <Wind className="size-3.5" />, accent: "#38bdf8" },
-  { id: "shadcn", name: "shadcn/ui", icon: <Layers className="size-3.5" />, accent: "#c4b5fd" },
-  { id: "motion", name: "Motion", icon: <Zap className="size-3.5" />, accent: "#f472b6" },
-  { id: "postgres", name: "Postgres", icon: <Database className="size-3.5" />, accent: "#818cf8" },
-  { id: "design", name: "Design", icon: <PenTool className="size-3.5" />, accent: "#c084fc" },
+const handle = "@LIProductions_";
+const socialUrl = "https://x.com/LIProductions_";
+const githubUrl = "https://github.com/goldstac";
+
+function XIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L5.9 22H2.8l7.3-8.4L1.8 2h6.5l4.4 5.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" />
+    </svg>
+  );
+}
+
+const channels: ContactChannelItem[] = [
+  {
+    id: "github",
+    platform: "GitHub",
+    handle: "@goldstac",
+    href: githubUrl,
+    action: "external",
+    tooltip: "Open GitHub profile",
+    icon: <GithubIcon className="size-4" />,
+  },
+  {
+    id: "x",
+    platform: "X",
+    handle: handle,
+    href: socialUrl,
+    action: "external",
+    tooltip: "Open X profile",
+    icon: <XIcon className="size-4" />,
+  },
+  {
+    id: "handle",
+    platform: "Handle",
+    handle: handle,
+    action: "copy",
+    copyValue: handle,
+    tooltip: "Copy handle",
+    shortcutKey: "h",
+    icon: <AtSign className="size-4" />,
+  },
+  {
+    id: "profile",
+    platform: "Profile link",
+    handle: "github.com/goldstac",
+    action: "copy",
+    copyValue: githubUrl,
+    tooltip: "Copy profile link",
+    shortcutKey: "g",
+    icon: <Link2 className="size-4" />,
+  },
 ];
 
-const bars = [38, 52, 44, 68, 56, 84, 72, 92];
-
-const heatmapColors = [
-  "oklch(0.24 0.01 265)",
-  "oklch(0.38 0.07 278)",
-  "oklch(0.52 0.11 278)",
-  "oklch(0.66 0.14 278)",
-  "oklch(0.78 0.13 278)",
-];
+function SectionHeading({
+  index,
+  label,
+  title,
+  children,
+}: {
+  index: string;
+  label: string;
+  title: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="mb-9 flex flex-col gap-4 border-b border-border/60 pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-[11px] text-primary">{index}</span>
+          <span className="mono-label">{label}</span>
+        </div>
+        <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em] sm:text-4xl">{title}</h2>
+      </div>
+      {children && (
+        <div className="max-w-md text-sm leading-relaxed text-muted-foreground">{children}</div>
+      )}
+    </div>
+  );
+}
 
 export default function Home() {
-  return (
-    <main className="min-h-screen bg-background text-foreground">
-      <div id="top" className="hero-surface relative overflow-hidden">
-        <div aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
+  const stats = [
+    { label: "Public repos", count: repositoryCount, detail: "On @goldstac" },
+    {
+      label: "Contributions",
+      count: contributionTotal,
+      detail: "GitHub, last 12 months",
+    },
+    {
+      label: "New repos",
+      count: newRepositoryCount,
+      detail: "Created in the last 12 months",
+    },
+    { label: "Followers", count: 18, detail: "github.com/goldstac · 27 Nov 2026" },
+  ];
 
-        <nav className="relative z-10 mx-auto flex h-16 max-w-6xl items-center justify-between border-b border-border/70 px-6">
-          <a href="#top" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight">
-            <span className="grid size-7 place-items-center rounded-md bg-primary text-xs font-bold text-primary-foreground">
-              li
-            </span>
-            <span>
-              li productions <span className="font-normal text-muted-foreground">/ portfolio</span>
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
+        <ScrollProgress />
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+          <a href="#top" className="group flex min-w-0 items-center gap-2.5">
+            <Avatar size="sm" className="rounded-md">
+              <AvatarFallback className="rounded-md bg-primary font-mono text-[11px] font-semibold text-primary-foreground">
+                li
+              </AvatarFallback>
+            </Avatar>
+            <span className="truncate text-sm font-medium tracking-tight">
+              li productions{" "}
+              <span className="font-mono text-[11px] font-normal text-muted-foreground">
+                / portfolio
+              </span>
             </span>
           </a>
 
           <NavigationMenu className="hidden md:flex">
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuLink href="#work">Work</NavigationMenuLink>
+                <NavigationMenuLink href="#work" className="px-2.5 text-sm text-muted-foreground">
+                  Work
+                </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <NavigationMenuLink href="#stack">Stack</NavigationMenuLink>
+                <NavigationMenuLink href="#stack" className="px-2.5 text-sm text-muted-foreground">
+                  Stack
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  href="#activity"
+                  className="px-2.5 text-sm text-muted-foreground"
+                >
+                  Activity
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  href="#contact"
+                  className="px-2.5 text-sm text-muted-foreground"
+                >
+                  Contact
+                </NavigationMenuLink>
               </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
 
-          <a
-            href="mailto:hello@example.com"
-            className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
-          >
-            Contact
-          </a>
-        </nav>
+          <div className="flex items-center gap-2">
+            <ThemeToggle
+              variant="circle"
+              start="top-right"
+              iconClassName="size-4"
+              className="size-8 rounded-md border border-border/70 text-muted-foreground transition-colors hover:border-border hover:text-foreground"
+            />
+            <CommandPalette />
+            <Button
+              size="sm"
+              variant="ghost"
+              nativeButton={false}
+              render={<a href="https://github.com/goldstac" target="_blank" rel="noreferrer" />}
+              aria-label="GitHub profile"
+            >
+              <GithubIcon className="size-4" />
+              <span className="hidden sm:inline">GitHub</span>
+              <ArrowUpRight className="size-3 text-muted-foreground" />
+            </Button>
+          </div>
+        </div>
+      </header>
 
-        <section className="relative z-10 mx-auto grid max-w-6xl items-center gap-14 px-6 pb-20 pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-28 lg:pt-24">
-          <div>
+      <main>
+        <section id="top" className="section-anchor border-b border-border/60">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-                Luhaidan Ibraheem / Portfolio 2026
-              </span>
-              <span className="h-px w-10 bg-border" />
+              <span className="size-1.5 rounded-full bg-primary" />
+              <span className="mono-label">Luhaidan Ibraheem / li productions</span>
             </div>
 
-            <h1 className="mt-6 max-w-2xl text-balance text-5xl font-semibold leading-[1.06] tracking-[-0.05em] sm:text-6xl lg:text-[4.25rem]">
-              I build digital products with <span className="text-primary">care</span> and precision.
-            </h1>
+            <TextReveal
+              as="h1"
+              text="Small software, built well."
+              className="mt-8 max-w-4xl text-balance text-[clamp(2.75rem,7vw,5.5rem)] font-medium leading-[0.98] tracking-[-0.06em]"
+              stagger={0.07}
+              blur={6}
+              yOffset="18%"
+            />
 
-            <p className="mt-6 max-w-lg text-pretty text-base leading-relaxed text-muted-foreground">
-              I&apos;m Luhaidan, a full-stack developer focused on clean interfaces, thoughtful
-              motion, and the details people feel but rarely notice.
+            <p className="mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+              Full-stack developer shipping web apps, tools, and experiments in public. Real
+              repos, real numbers, no sales pitch.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-9 flex flex-wrap items-center gap-2.5">
               <Button size="lg" nativeButton={false} render={<a href="#work" />}>
-                View selected work <ArrowUpRight className="size-4" />
+                See the work <ArrowUpRight className="size-4" />
               </Button>
               <Button
                 size="lg"
                 variant="outline"
                 nativeButton={false}
-                render={<a href="mailto:hello@example.com" />}
+                render={
+                  <a href="https://github.com/goldstac" target="_blank" rel="noreferrer" />
+                }
               >
-                Get in touch
+                <GithubIcon className="size-4" /> @goldstac
               </Button>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-muted-foreground">
+            <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/60 pt-5 font-mono text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="size-3.5" /> Dubai, UAE · Remote
+                <MapPin className="size-3.5" /> Remote · UTC+4
               </span>
-              <Badge variant="secondary" className="gap-1.5">
-                <span className="size-1.5 rounded-full bg-emerald-500" /> Open to work
+              <LocalClock />
+              <Badge variant="secondary" className="gap-1.5 font-sans font-normal">
+                <span className="size-1.5 rounded-full bg-primary" /> Building in public
               </Badge>
-              <span className="inline-flex items-center gap-1">
-                <a
-                  href="#"
-                  aria-label="Website"
-                  className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }))}
-                >
-                  <Globe className="size-4" />
-                </a>
-                <a
-                  href="mailto:hello@example.com"
-                  aria-label="Email"
-                  className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }))}
-                >
-                  <AtSign className="size-4" />
-                </a>
-              </span>
             </div>
           </div>
+        </section>
 
-          <div className="relative">
-            <Card id="work" className="overflow-hidden border-border/70 bg-card/80 shadow-xl shadow-black/20">
-              <div className="relative h-44 border-b border-border/70 bg-muted/25">
-                <div className="absolute inset-x-6 top-6 rounded-lg border border-border/70 bg-background/95 p-4 shadow-lg">
-                  <div className="flex items-center gap-1.5">
-                    <span className="size-2 rounded-full bg-border" />
-                    <span className="size-2 rounded-full bg-border" />
-                    <span className="size-2 rounded-full bg-border" />
-                    <span className="ml-2 h-2 w-20 rounded-full bg-muted" />
-                  </div>
-                  <div className="mt-5 flex h-16 items-end gap-2">
-                    {bars.map((height, i) => (
-                      <span
-                        key={i}
-                        className={cn(
-                          "flex-1 rounded-sm bg-primary/25",
-                          i === bars.length - 1 && "bg-primary",
-                        )}
-                        style={{ height: `${height}%` }}
-                      />
-                    ))}
-                  </div>
-                </div>
+        <section className="border-b border-border/60">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
+            {stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className={cn(
+                  "py-6 sm:py-7",
+                  index < 2 && "border-b border-border/60 lg:border-b-0",
+                  index % 2 === 1 && "border-l border-border/60",
+                  index > 0 && "lg:border-l",
+                  index % 2 === 0 ? "pr-5" : "pl-5",
+                )}
+              >
+                <Tooltip>
+                  <TooltipTrigger className="flex w-full cursor-help flex-col items-start gap-1 text-left">
+                    <span className="mono-label">{stat.label}</span>
+                    <span className="text-2xl font-medium tracking-tight tabular-nums sm:text-3xl">
+                      <AnimatedNumber value={stat.count} />
+                    </span>
+                  </TooltipTrigger>
+                  <TooltipContent>{stat.detail}</TooltipContent>
+                </Tooltip>
               </div>
-
-              <CardHeader className="gap-2">
-                <div className="flex items-center justify-between">
-                  <Badge variant="secondary">Featured work</Badge>
-                  <span className="font-mono text-[11px] text-muted-foreground">01 / 03</span>
-                </div>
-                <CardTitle className="text-xl tracking-tight">Northstar Analytics</CardTitle>
-                <CardDescription>
-                  A dashboard that turns messy product data into a clear daily story.
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="flex flex-wrap gap-1.5">
-                <Badge variant="outline">Next.js</Badge>
-                <Badge variant="outline">TypeScript</Badge>
-                <Badge variant="outline">D3</Badge>
-              </CardContent>
-
-              <CardFooter className="justify-between">
-                <span className="text-xs text-muted-foreground">2026 · Personal project</span>
-                <Button variant="ghost" size="sm" nativeButton={false} render={<a href="#work" />}>
-                  Case study <ArrowUpRight className="size-3.5" />
-                </Button>
-              </CardFooter>
-            </Card>
-
-            <Card id="stack" className="mt-4 border-border/70 bg-card/60">
-              <CardHeader className="gap-1 pb-0">
-                <CardTitle className="text-sm">The stack</CardTitle>
-                <CardDescription className="text-xs">Go on, drag the chips.</CardDescription>
-              </CardHeader>
-              <CardContent className="px-3 pb-3 pt-1">
-                <InteractiveSkillCloud
-                  items={stack}
-                  height={132}
-                  gravity={0.2}
-                  pillClassName="skill-pill"
-                />
-              </CardContent>
-            </Card>
+            ))}
           </div>
         </section>
-      </div>
 
-      <Separator />
+        <section id="work" className="section-anchor mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <SectionHeading index="01" label="Selected work" title="Things I've shipped.">
+            Real repositories from @goldstac, grouped by the year they started. The rest are one
+            click away.
+          </SectionHeading>
+          <WorkExplorer repos={repositories} />
+        </section>
 
-      <section id="activity" className="mx-auto max-w-6xl px-6 py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-              GitHub activity
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              A year of showing up.
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+        <Separator className="max-w-6xl mx-auto" />
+
+        <section id="stack" className="section-anchor mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <SectionHeading index="02" label="Toolbox" title="Tools I reach for.">
+            Less list, more habit. These are the things that keep showing up in the repos above.
+          </SectionHeading>
+          <StackPanel />
+        </section>
+
+        <Separator className="max-w-6xl mx-auto" />
+
+        <section id="activity" className="section-anchor mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <SectionHeading index="03" label="GitHub activity" title="A year of showing up.">
             {contributionTotal.toLocaleString()} contributions and {newRepositoryCount} new
             repositories in the last year on{" "}
             <a
               href="https://github.com/goldstac"
               target="_blank"
               rel="noreferrer"
-              className="text-foreground underline underline-offset-4"
+              className="text-foreground underline decoration-primary/60 underline-offset-4 transition-colors hover:text-primary"
             >
               @goldstac
             </a>
             .
-          </p>
+          </SectionHeading>
+          <div className="overflow-hidden rounded-xl border border-border/60 bg-card/60 p-4 sm:p-5">
+            <GitHubCalendar data={githubContributions} minWeeks={53} showCounts={false} />
+          </div>
+        </section>
+
+        <Separator className="max-w-6xl mx-auto" />
+
+        <section id="contact" className="section-anchor mx-auto max-w-6xl px-5 pb-24 pt-20 sm:px-8">
+          <div className="border-t border-border/60 pt-10">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[11px] text-primary">04</span>
+              <span className="mono-label">Contact</span>
+            </div>
+            <h2 className="mt-4 text-3xl font-medium tracking-[-0.04em] sm:text-4xl">
+              Have something worth building?
+            </h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
+              Open to interesting projects, collaborations, and good conversations about
+              software. DMs on X are the fastest way in. Press h or g to copy a handle or link.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <Button
+                size="lg"
+                nativeButton={false}
+                render={<a href={socialUrl} target="_blank" rel="noreferrer" />}
+              >
+                Say hello <ArrowUpRight className="size-4" />
+              </Button>
+            </div>
+            <ContactChannels items={channels} columns={2} className="mt-10" />
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-border/60">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 font-mono text-[11px] text-muted-foreground sm:px-8">
+          <span>© 2026 Luhaidan Ibraheem · li productions</span>
+          <div className="flex items-center gap-5">
+            <a href="#top" className="transition-colors hover:text-foreground">
+              Back to top ↑
+            </a>
+            <a
+              href="https://github.com/goldstac"
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-foreground"
+            >
+              GitHub ↗
+            </a>
+          </div>
         </div>
-
-        <Card className="mt-10 overflow-hidden border-border/70 bg-card/50 p-5 sm:p-6">
-          <GitHubCalendar
-            data={githubContributions}
-            colors={heatmapColors}
-            minWeeks={53}
-            showCounts={false}
-          />
-        </Card>
-      </section>
-
-      <Separator />
-      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-8 text-xs text-muted-foreground">
-        <span>© 2026 Luhaidan Ibraheem · li productions · Built with Next.js and shadcn/ui.</span>
-        <a href="mailto:hello@example.com" className="transition-colors hover:text-foreground">
-          hello@example.com
-        </a>
       </footer>
-    </main>
+    </div>
   );
 }
