@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, AtSign, Link2 } from "lucide-react";
+import { ArrowUpRight, AtSign, Link2, Star } from "lucide-react";
 import { GithubIcon } from "@/components/github-icon";
 import { type ContactChannelItem } from "@/components/ui/contact-channels";
 import { ContactPanel } from "@/components/contact-panel";
@@ -27,6 +27,7 @@ import { repositories } from "@/lib/repositories";
 const handle = "@LIProductions_";
 const socialUrl = "https://x.com/LIProductions_";
 const githubUrl = "https://github.com/goldstac";
+const repoUrl = "https://github.com/goldstac/portfolio";
 
 function XIcon({ className }: { className?: string }) {
   return (
@@ -91,6 +92,9 @@ function SectionHeading({ title, note }: { title: string; note?: ReactNode }) {
 }
 
 export default function Home() {
+  const portfolioStars =
+    repositories.find((repo) => repo.name === "portfolio")?.stars ?? 0;
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
@@ -130,14 +134,18 @@ export default function Home() {
             />
             <CommandPalette />
             <Button
-              size="icon-sm"
+              size="sm"
               variant="ghost"
               nativeButton={false}
-              render={<a href={githubUrl} target="_blank" rel="noreferrer" />}
-              aria-label="GitHub profile"
-              className="rounded-full"
+              render={<a href={repoUrl} target="_blank" rel="noreferrer" />}
+              aria-label={`GitHub repository, ${portfolioStars} ${portfolioStars === 1 ? "star" : "stars"}`}
+              className="h-8 gap-1.5 rounded-full border border-border/70 px-2.5 text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
             >
               <GithubIcon className="size-4" />
+              <span className="inline-flex items-center gap-1 font-mono text-[10px] tabular-nums">
+                <Star className="size-3 fill-current" />
+                {portfolioStars}
+              </span>
             </Button>
           </div>
         </div>
