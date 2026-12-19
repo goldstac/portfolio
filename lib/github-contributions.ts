@@ -79,6 +79,18 @@ const NEW_REPOSITORIES: Readonly<Record<string, NewRepository[]>> = {
 
 export const contributionTotal = 1437;
 export const newRepositoryCount = 54;
+export const activeDayCount = DAILY_COUNTS.filter((count) => count > 0).length;
+export const busiestDayCount = Math.max(...DAILY_COUNTS);
+export const longestStreak = DAILY_COUNTS.reduce(
+  (state, count) => {
+    const current = count > 0 ? state.current + 1 : 0;
+    return {
+      current,
+      longest: Math.max(state.longest, current),
+    };
+  },
+  { current: 0, longest: 0 },
+).longest;
 
 export const githubContributions: ContributionDay[] = DAILY_COUNTS.map(
   (count, index) => {
