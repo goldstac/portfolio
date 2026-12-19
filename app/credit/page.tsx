@@ -11,7 +11,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Credits / li productions",
-  description: "Sticker artwork credits for the li productions portfolio.",
+  description: "Artwork and component credits for the li productions portfolio.",
 };
 
 export default function CreditPage() {
@@ -68,6 +68,18 @@ export default function CreditPage() {
               className="link-underline text-foreground"
             >
               akoder.xyz/components
+            </a>
+            .
+          </p>
+          <p>
+            The chromatic text reveal and other motion components are from{" "}
+            <a
+              href="https://beui.dev/components/motion"
+              target="_blank"
+              rel="noreferrer"
+              className="link-underline text-foreground"
+            >
+              beui.dev
             </a>
             .
           </p>
