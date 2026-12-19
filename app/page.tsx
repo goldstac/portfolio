@@ -1,34 +1,28 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight, AtSign, Link2, MapPin } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, AtSign, Link2 } from "lucide-react";
 import { GithubIcon } from "@/components/github-icon";
-import { ContactChannels, type ContactChannelItem } from "@/components/ui/contact-channels";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import { type ContactChannelItem } from "@/components/ui/contact-channels";
+import { ContactPanel } from "@/components/contact-panel";
 import { Button } from "@/components/ui/button";
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-} from "@/components/ui/navigation-menu";
-import { Separator } from "@/components/ui/separator";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { GitHubCalendar } from "@/components/ui/github-map";
-import { AnimatedNumber } from "@/components/motion/animated-number";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { ThemeToggle } from "@/components/motion/theme-toggle";
 import { CommandPalette } from "@/components/command-palette";
-import { LocalClock } from "@/components/local-clock";
 import { ScrollProgress } from "@/components/scroll-progress";
-import { StackPanel } from "@/components/stack-panel";
 import { WorkExplorer } from "@/components/work-explorer";
+import { ChromaticTextReveal } from "@/components/motion/chromatic-text-reveal";
+import { DaisyCat, HeartCat } from "trazo-stickers";
 import {
+  activeDayCount,
+  busiestDayCount,
   contributionTotal,
   githubContributions,
+  longestStreak,
   newRepositoryCount,
 } from "@/lib/github-contributions";
-import { repositoryCount, repositories } from "@/lib/repositories";
-import { cn } from "@/lib/utils";
+import { repositories } from "@/lib/repositories";
 
 const handle = "@LIProductions_";
 const socialUrl = "https://x.com/LIProductions_";
@@ -83,281 +77,339 @@ const channels: ContactChannelItem[] = [
   },
 ];
 
-function SectionHeading({
-  index,
-  label,
-  title,
-  children,
-}: {
-  index: string;
-  label: string;
-  title: string;
-  children?: ReactNode;
-}) {
+function SectionHeading({ title, note }: { title: string; note?: ReactNode }) {
   return (
-    <div className="mb-9 flex flex-col gap-4 border-b border-border/60 pb-6 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-[11px] text-primary">{index}</span>
-          <span className="mono-label">{label}</span>
-        </div>
-        <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em] sm:text-4xl">{title}</h2>
-      </div>
-      {children && (
-        <div className="max-w-md text-sm leading-relaxed text-muted-foreground">{children}</div>
+    <div className="mb-10 flex flex-col gap-4 border-b border-border/70 pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <h2 className="text-4xl font-medium tracking-[-0.055em] sm:text-5xl">{title}</h2>
+      {note && (
+        <p className="max-w-sm text-[13px] leading-relaxed text-muted-foreground sm:text-right">
+          {note}
+        </p>
       )}
     </div>
   );
 }
 
 export default function Home() {
-  const stats = [
-    { label: "Public repos", count: repositoryCount, detail: "On @goldstac" },
-    {
-      label: "Contributions",
-      count: contributionTotal,
-      detail: "GitHub, last 12 months",
-    },
-    {
-      label: "New repos",
-      count: newRepositoryCount,
-      detail: "Created in the last 12 months",
-    },
-    { label: "Followers", count: 18, detail: "github.com/goldstac · 27 Nov 2026" },
-  ];
-
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
         <ScrollProgress />
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-          <a href="#top" className="group flex min-w-0 items-center gap-2.5">
-            <Avatar size="sm" className="rounded-md">
-              <AvatarFallback className="rounded-md bg-primary font-mono text-[11px] font-semibold text-primary-foreground">
-                li
-              </AvatarFallback>
-            </Avatar>
-            <span className="truncate text-sm font-medium tracking-tight">
-              li productions{" "}
-              <span className="font-mono text-[11px] font-normal text-muted-foreground">
-                / portfolio
-              </span>
+        <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-4 px-5 sm:px-8">
+          <a href="#top" className="group flex min-w-0 items-baseline gap-2.5">
+            <span className="text-[15px] font-medium tracking-[-0.02em]">luhaidan</span>
+            <span className="hidden font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground transition-colors group-hover:text-foreground sm:inline">
+              li productions
             </span>
           </a>
 
-          <NavigationMenu className="hidden md:flex">
-            <NavigationMenuList>
-              <NavigationMenuItem>
-                <NavigationMenuLink href="#work" className="px-2.5 text-sm text-muted-foreground">
-                  Work
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <NavigationMenuLink href="#stack" className="px-2.5 text-sm text-muted-foreground">
-                  Stack
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <NavigationMenuLink
-                  href="#activity"
-                  className="px-2.5 text-sm text-muted-foreground"
-                >
-                  Activity
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <NavigationMenuLink
-                  href="#contact"
-                  className="px-2.5 text-sm text-muted-foreground"
-                >
-                  Contact
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
+          <nav className="hidden items-center gap-7 md:flex" aria-label="Sections">
+            {[
+              ["Work", "#work"],
+              ["About", "#about"],
+              ["Activity", "#activity"],
+              ["Credits", "/credit"],
+              ["Contact", "#contact"],
+            ].map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                className="link-underline text-[13px] text-muted-foreground hover:text-foreground"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <ThemeToggle
               variant="circle"
               start="top-right"
               iconClassName="size-4"
-              className="size-8 rounded-md border border-border/70 text-muted-foreground transition-colors hover:border-border hover:text-foreground"
+              className="size-8 rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
             />
             <CommandPalette />
             <Button
-              size="sm"
+              size="icon-sm"
               variant="ghost"
               nativeButton={false}
-              render={<a href="https://github.com/goldstac" target="_blank" rel="noreferrer" />}
+              render={<a href={githubUrl} target="_blank" rel="noreferrer" />}
               aria-label="GitHub profile"
+              className="rounded-full"
             >
               <GithubIcon className="size-4" />
-              <span className="hidden sm:inline">GitHub</span>
-              <ArrowUpRight className="size-3 text-muted-foreground" />
             </Button>
           </div>
         </div>
       </header>
 
       <main>
-        <section id="top" className="section-anchor border-b border-border/60">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-            <div className="flex items-center gap-3">
-              <span className="size-1.5 rounded-full bg-primary" />
-              <span className="mono-label">Luhaidan Ibraheem / li productions</span>
+        <section id="top" className="section-anchor border-b border-border/70">
+          <div className="relative mx-auto max-w-[1180px] px-5 pb-12 pt-20 sm:px-8 sm:pb-14 sm:pt-28">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="relative flex size-2 items-center justify-center">
+                <span className="absolute inline-flex size-2 animate-ping rounded-full bg-primary opacity-35 motion-reduce:hidden" />
+                <span className="relative size-1.5 rounded-full bg-primary" />
+              </span>
+              <span className="text-sm font-medium tracking-[-0.02em]">
+                Hello, I&apos;m Luhaidan Ibraheem 👋
+              </span>
+              <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
+                online as li productions
+              </span>
             </div>
 
-            <TextReveal
-              as="h1"
-              text="Small software, built well."
-              className="mt-8 max-w-4xl text-balance text-[clamp(2.75rem,7vw,5.5rem)] font-medium leading-[0.98] tracking-[-0.06em]"
-              stagger={0.07}
-              blur={6}
-              yOffset="18%"
-            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-[9%] top-[42%] hidden items-end gap-2 md:flex"
+            >
+              <HeartCat size={72} rotate={-10} />
+              <DaisyCat size={78} rotate={7} />
+            </div>
 
-            <p className="mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-              Full-stack developer shipping web apps, tools, and experiments in public. Real
-              repos, real numbers, no sales pitch.
+            <h1 className="mt-8 max-w-[14ch] text-[clamp(2.55rem,8.4vw,7rem)] font-medium leading-[0.92] tracking-[-0.065em]">
+              <TextReveal
+                as="span"
+                text="Small software,"
+                className="block"
+                stagger={0.07}
+                blur={6}
+                yOffset="20%"
+              />
+              <span className="block">
+                <TextReveal
+                  as="span"
+                  text="built"
+                  className="inline-block"
+                  delay={0.38}
+                  stagger={0.07}
+                  blur={6}
+                  yOffset="20%"
+                />
+                <TextReveal
+                  as="span"
+                  text="well."
+                  className="ml-[0.16em] inline-block font-display italic tracking-[-0.03em] text-primary"
+                  delay={0.52}
+                  stagger={0.07}
+                  blur={6}
+                  yOffset="20%"
+                />
+              </span>
+            </h1>
+
+            <div className="@container mt-6 flex">
+              <ChromaticTextReveal
+                prefix="Built to feel"
+                words={["fast.", "obvious.", "alive."]}
+                startOnView={false}
+                className="font-medium tracking-[-0.04em] [font-size:clamp(1.2rem,6cqw,2rem)]"
+              />
+            </div>
+
+            <p className="mt-7 max-w-xl text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+              I make random things on the internet. Most of them end up on GitHub.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-2.5">
-              <Button size="lg" nativeButton={false} render={<a href="#work" />}>
-                See the work <ArrowUpRight className="size-4" />
-              </Button>
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Button
                 size="lg"
-                variant="outline"
                 nativeButton={false}
-                render={
-                  <a href="https://github.com/goldstac" target="_blank" rel="noreferrer" />
-                }
+                render={<a href="#work" />}
+                className="h-11 rounded-full px-5 text-[13px]"
               >
-                <GithubIcon className="size-4" /> @goldstac
+                See the work <ArrowUpRight className="size-4" />
               </Button>
-            </div>
-
-            <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/60 pt-5 font-mono text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="size-3.5" /> Remote · UTC+4
-              </span>
-              <LocalClock />
-              <Badge variant="secondary" className="gap-1.5 font-sans font-normal">
-                <span className="size-1.5 rounded-full bg-primary" /> Building in public
-              </Badge>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-b border-border/60">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
-            {stats.map((stat, index) => (
-              <div
-                key={stat.label}
-                className={cn(
-                  "py-6 sm:py-7",
-                  index < 2 && "border-b border-border/60 lg:border-b-0",
-                  index % 2 === 1 && "border-l border-border/60",
-                  index > 0 && "lg:border-l",
-                  index % 2 === 0 ? "pr-5" : "pl-5",
-                )}
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="link-underline inline-flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground"
               >
-                <Tooltip>
-                  <TooltipTrigger className="flex w-full cursor-help flex-col items-start gap-1 text-left">
-                    <span className="mono-label">{stat.label}</span>
-                    <span className="text-2xl font-medium tracking-tight tabular-nums sm:text-3xl">
-                      <AnimatedNumber value={stat.count} />
-                    </span>
-                  </TooltipTrigger>
-                  <TooltipContent>{stat.detail}</TooltipContent>
-                </Tooltip>
-              </div>
-            ))}
+                github.com/goldstac
+                <ArrowUpRight className="size-3.5" />
+              </a>
+            </div>
           </div>
         </section>
 
-        <section id="work" className="section-anchor mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <SectionHeading index="01" label="Selected work" title="Things I've shipped.">
-            Real repositories from @goldstac, grouped by the year they started. The rest are one
-            click away.
-          </SectionHeading>
+        <section id="work" className="section-anchor mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+          <SectionHeading
+            title="Work"
+            note="2 of my best work"
+          />
           <WorkExplorer repos={repositories} />
         </section>
 
-        <Separator className="max-w-6xl mx-auto" />
+        <section id="about" className="section-anchor border-y border-border/70">
+          <div className="mx-auto grid max-w-[1180px] gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[0.9fr_1fr] lg:gap-16 lg:py-24">
+            <figure className="group min-w-0 max-w-[440px] lg:max-w-none">
+              <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+                <Image
+                  src="/portrait.png"
+                  alt="Luhaidan Ibraheem"
+                  fill
+                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  className="object-cover object-center grayscale-[0.18] transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.015] group-hover:grayscale-0"
+                />
+                <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-foreground/10" />
+              </div>
+              <figcaption className="mt-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+                <span>Off-screen</span>
+                <span>fig. 01</span>
+              </figcaption>
+            </figure>
 
-        <section id="stack" className="section-anchor mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <SectionHeading index="02" label="Toolbox" title="Tools I reach for.">
-            Less list, more habit. These are the things that keep showing up in the repos above.
-          </SectionHeading>
-          <StackPanel />
-        </section>
-
-        <Separator className="max-w-6xl mx-auto" />
-
-        <section id="activity" className="section-anchor mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <SectionHeading index="03" label="GitHub activity" title="A year of showing up.">
-            {contributionTotal.toLocaleString()} contributions and {newRepositoryCount} new
-            repositories in the last year on{" "}
-            <a
-              href="https://github.com/goldstac"
-              target="_blank"
-              rel="noreferrer"
-              className="text-foreground underline decoration-primary/60 underline-offset-4 transition-colors hover:text-primary"
-            >
-              @goldstac
-            </a>
-            .
-          </SectionHeading>
-          <div className="overflow-hidden rounded-xl border border-border/60 bg-card/60 p-4 sm:p-5">
-            <GitHubCalendar data={githubContributions} minWeeks={53} showCounts={false} />
+            <div className="flex flex-col justify-center">
+              <h2 className="text-4xl font-medium tracking-[-0.05em] sm:text-5xl">
+                Hi, I&apos;m <span className="font-display italic text-primary">Luhaidan</span>.
+              </h2>
+              <div className="mt-6 max-w-lg space-y-4 text-[15px] leading-relaxed text-muted-foreground">
+                <p>
+                  I build for the web and the systems underneath it. I like software that does
+                  one thing well, loads fast, and feels obvious to use.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
-        <Separator className="max-w-6xl mx-auto" />
+        <section id="activity" className="section-anchor border-y border-border/70">
+          <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+            <SectionHeading
+              title="Last 12 months"
+              note={
+                <>
+                  {contributionTotal.toLocaleString()} contributions and {newRepositoryCount} new
+                  repositories in the last year on{" "}
+                  <a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="link-underline text-foreground"
+                  >
+                    @goldstac
+                  </a>
+                  .
+                </>
+              }
+            />
 
-        <section id="contact" className="section-anchor mx-auto max-w-6xl px-5 pb-24 pt-20 sm:px-8">
-          <div className="border-t border-border/60 pt-10">
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] text-primary">04</span>
-              <span className="mono-label">Contact</span>
+            <div className="mb-7 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+              <span>
+                <strong className="mr-1.5 font-medium text-foreground">{activeDayCount}</strong>
+                active days
+              </span>
+              <span>
+                <strong className="mr-1.5 font-medium text-foreground">{longestStreak}</strong>
+                day streak
+              </span>
+              <span>
+                <strong className="mr-1.5 font-medium text-foreground">{busiestDayCount}</strong>
+                best day
+              </span>
+              <span className="ml-auto hidden sm:inline">Nov 2025 to Nov 2026</span>
             </div>
-            <h2 className="mt-4 text-3xl font-medium tracking-[-0.04em] sm:text-4xl">
-              Have something worth building?
-            </h2>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
-              Open to interesting projects, collaborations, and good conversations about
-              software. DMs on X are the fastest way in. Press h or g to copy a handle or link.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              <Button
-                size="lg"
-                nativeButton={false}
-                render={<a href={socialUrl} target="_blank" rel="noreferrer" />}
-              >
-                Say hello <ArrowUpRight className="size-4" />
-              </Button>
+
+            <div className="border-y border-border/70 py-6">
+              <GitHubCalendar data={githubContributions} minWeeks={53} showCounts={false} />
             </div>
-            <ContactChannels items={channels} columns={2} className="mt-10" />
+          </div>
+        </section>
+
+        <section id="contact" className="section-anchor mx-auto max-w-[1180px] px-5 py-20 sm:px-8 sm:py-28">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+            <div>
+              <h2 className="text-[clamp(2.7rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.055em]">
+                Find me
+                <br />
+                <span className="font-display italic text-primary">elsewhere.</span>
+              </h2>
+              <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground">
+                I like talking about software, tools, and ideas. DMs on X are the fastest way to
+                reach me. Press h or g to copy a handle or link.
+              </p>
+              <div className="mt-7">
+                <Button
+                  size="lg"
+                  nativeButton={false}
+                  render={<a href={socialUrl} target="_blank" rel="noreferrer" />}
+                  className="h-11 rounded-full px-5 text-[13px]"
+                >
+                  Say hello <ArrowUpRight className="size-4" />
+                </Button>
+              </div>
+            </div>
+
+            <div className="lg:pt-8">
+              <ContactPanel channels={channels} />
+            </div>
+          </div>
+        </section>
+
+        <section className="relative isolate overflow-hidden bg-foreground text-background">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-5 -top-28 font-display text-[28rem] leading-none text-primary/20"
+          >
+            “
+          </span>
+          <div className="relative mx-auto grid max-w-[1180px] gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.25fr_1fr] lg:gap-16">
+            <div className="pt-2">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-background/55">
+                Words to keep
+              </span>
+              <span className="mt-3 block h-px w-10 bg-primary" />
+            </div>
+            <div>
+              <blockquote className="max-w-[19ch] font-display text-[clamp(2.5rem,6.4vw,5.5rem)] italic leading-[0.98] tracking-[-0.035em]">
+                “I have never regretted my silence, as for my speech I’ve regretted it many times.”
+              </blockquote>
+              <div className="mt-10 flex items-center gap-4">
+                <span className="h-px w-8 bg-primary" />
+                <div>
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-background/65">
+                    Umar ibn al-Khattab
+                  </span>
+                  <span lang="ar" dir="rtl" className="mt-1 block w-fit font-serif text-xl">
+                    عُمَرُ بْنُ الْخَطَّابِ
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-border/60">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 font-mono text-[11px] text-muted-foreground sm:px-8">
-          <span>© 2026 Luhaidan Ibraheem · li productions</span>
-          <div className="flex items-center gap-5">
-            <a href="#top" className="transition-colors hover:text-foreground">
-              Back to top ↑
-            </a>
-            <a
-              href="https://github.com/goldstac"
-              target="_blank"
-              rel="noreferrer"
-              className="transition-colors hover:text-foreground"
-            >
-              GitHub ↗
-            </a>
+      <footer className="border-t border-border/70">
+        <div className="mx-auto max-w-[1180px] px-5 py-10 sm:px-8 sm:py-12">
+          <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <a href="#top" className="text-xl font-medium tracking-[-0.04em]">
+                li productions
+              </a>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Random things on the internet.
+              </p>
+            </div>
+            <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-muted-foreground">
+              <Link href="/credit" className="transition-colors hover:text-foreground">
+                Credits
+              </Link>
+              <a href={socialUrl} target="_blank" rel="noreferrer" className="transition-colors hover:text-foreground">
+                X ↗
+              </a>
+              <a href={githubUrl} target="_blank" rel="noreferrer" className="transition-colors hover:text-foreground">
+                GitHub ↗
+              </a>
+              <a href="#top" className="transition-colors hover:text-foreground">
+                Back to top ↑
+              </a>
+            </nav>
+          </div>
+          <div className="mt-9 flex flex-col gap-2 border-t border-border/70 pt-5 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <span>© 2026 Luhaidan Ibraheem</span>
+            <span>Made with curiosity</span>
           </div>
         </div>
       </footer>
