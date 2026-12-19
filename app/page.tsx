@@ -8,20 +8,14 @@ import { ContactPanel } from "@/components/contact-panel";
 import { Button } from "@/components/ui/button";
 import { GitHubCalendar } from "@/components/ui/github-map";
 import { TextReveal } from "@/components/motion/text-reveal";
+import { QuoteReveal } from "@/components/motion/quote-reveal";
 import { ThemeToggle } from "@/components/motion/theme-toggle";
 import { CommandPalette } from "@/components/command-palette";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { WorkExplorer } from "@/components/work-explorer";
 import { ChromaticTextReveal } from "@/components/motion/chromatic-text-reveal";
 import { DaisyCat, HeartCat } from "trazo-stickers";
-import {
-  activeDayCount,
-  busiestDayCount,
-  contributionTotal,
-  githubContributions,
-  longestStreak,
-  newRepositoryCount,
-} from "@/lib/github-contributions";
+import { githubContributions } from "@/lib/github-contributions";
 import { repositories } from "@/lib/repositories";
 
 const handle = "@LIProductions_";
@@ -155,10 +149,6 @@ export default function Home() {
         <section id="top" className="section-anchor border-b border-border/70">
           <div className="relative mx-auto max-w-[1180px] px-5 pb-12 pt-20 sm:px-8 sm:pb-14 sm:pt-28">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="relative flex size-2 items-center justify-center">
-                <span className="absolute inline-flex size-2 animate-ping rounded-full bg-primary opacity-35 motion-reduce:hidden" />
-                <span className="relative size-1.5 rounded-full bg-primary" />
-              </span>
               <span className="text-sm font-medium tracking-[-0.02em]">
                 Hello, I&apos;m Luhaidan Ibraheem 👋
               </span>
@@ -284,44 +274,7 @@ export default function Home() {
 
         <section id="activity" className="section-anchor border-y border-border/70">
           <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
-            <SectionHeading
-              title="Last 12 months"
-              note={
-                <>
-                  {contributionTotal.toLocaleString()} contributions and {newRepositoryCount} new
-                  repositories in the last year on{" "}
-                  <a
-                    href={githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link-underline text-foreground"
-                  >
-                    @goldstac
-                  </a>
-                  .
-                </>
-              }
-            />
-
-            <div className="mb-7 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-              <span>
-                <strong className="mr-1.5 font-medium text-foreground">{activeDayCount}</strong>
-                active days
-              </span>
-              <span>
-                <strong className="mr-1.5 font-medium text-foreground">{longestStreak}</strong>
-                day streak
-              </span>
-              <span>
-                <strong className="mr-1.5 font-medium text-foreground">{busiestDayCount}</strong>
-                best day
-              </span>
-              <span className="ml-auto hidden sm:inline">Nov 2025 to Nov 2026</span>
-            </div>
-
-            <div className="border-y border-border/70 py-6">
-              <GitHubCalendar data={githubContributions} minWeeks={53} showCounts={false} />
-            </div>
+            <GitHubCalendar data={githubContributions} minWeeks={53} showCounts={false} />
           </div>
         </section>
 
@@ -334,8 +287,8 @@ export default function Home() {
                 <span className="font-display italic text-primary">elsewhere.</span>
               </h2>
               <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground">
-                I like talking about software, tools, and ideas. DMs on X are the fastest way to
-                reach me. Press h or g to copy a handle or link.
+                I like talking about software, tools, and ideas. Press h or g to copy a handle
+                or link.
               </p>
               <div className="mt-7">
                 <Button
@@ -371,7 +324,7 @@ export default function Home() {
             </div>
             <div>
               <blockquote className="max-w-[19ch] font-display text-[clamp(2.5rem,6.4vw,5.5rem)] italic leading-[0.98] tracking-[-0.035em]">
-                “I have never regretted my silence, as for my speech I’ve regretted it many times.”
+                <QuoteReveal text="“I have never regretted my silence, as for my speech I’ve regretted it many times.”" />
               </blockquote>
               <div className="mt-10 flex items-center gap-4">
                 <span className="h-px w-8 bg-primary" />
