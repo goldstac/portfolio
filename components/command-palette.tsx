@@ -11,6 +11,7 @@ import {
   Mail,
   MessageCircle,
   UserRound,
+  Users,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { GithubIcon } from "@/components/github-icon";
@@ -43,6 +44,7 @@ const groups: { heading: string; items: Destination[] }[] = [
       { label: "About", hint: "Off-screen", icon: UserRound, id: "about" },
       { label: "Toolbox", hint: "Tools I reach for", icon: Layers3, id: "stack" },
       { label: "Activity", hint: "GitHub heatmap", icon: Activity, id: "activity" },
+      { label: "Friends", hint: "Cool friends", icon: Users, id: "friends" },
       { label: "Credits", hint: "Sticker artwork", icon: Award, href: "/credit" },
       { label: "Social", hint: "Say hello", icon: Mail, id: "contact" },
     ],
