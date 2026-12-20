@@ -3,8 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Star } from "lucide-react";
 import { GithubIcon } from "@/components/github-icon";
+import { XIcon } from "@/components/x-icon";
 import { type ContactChannelItem } from "@/components/ui/contact-channels";
 import { ContactPanel } from "@/components/contact-panel";
+import { ServerRail, type DiscordServer } from "@/components/server-rail";
 import { Button } from "@/components/ui/button";
 import { GitHubCalendar } from "@/components/ui/github-map";
 import { TextReveal } from "@/components/motion/text-reveal";
@@ -13,6 +15,7 @@ import { ThemeToggle } from "@/components/motion/theme-toggle";
 import { CommandPalette } from "@/components/command-palette";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { WorkExplorer } from "@/components/work-explorer";
+import { Friends } from "@/components/friends";
 import { ChromaticTextReveal } from "@/components/motion/chromatic-text-reveal";
 import { DaisyCat, HeartCat } from "trazo-stickers";
 import { githubContributions } from "@/lib/github-contributions";
@@ -22,14 +25,6 @@ const handle = "@LIProductions_";
 const socialUrl = "https://x.com/LIProductions_";
 const githubUrl = "https://github.com/goldstac";
 const repoUrl = "https://github.com/goldstac/portfolio";
-
-function XIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L5.9 22H2.8l7.3-8.4L1.8 2h6.5l4.4 5.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" />
-    </svg>
-  );
-}
 
 const channels: ContactChannelItem[] = [
   {
@@ -49,6 +44,21 @@ const channels: ContactChannelItem[] = [
     action: "external",
     tooltip: "Open X profile",
     icon: <XIcon className="size-4" />,
+  },
+];
+
+/** Discord servers I'm active in — swap the names and invites freely. */
+const servers: DiscordServer[] = [
+  {
+    name: "DevHub",
+    href: "https://discord.gg/tMUyV65ebM",
+    icon: "https://cdn.discordapp.com/icons/1429026875946172459/179eac980db967cff2f83f66b6e09912.png?size=128",
+    color: "#5865F2",
+  },
+  {
+    name: "Server two",
+    href: "https://discord.gg/replace-me",
+    color: "#3BA55D",
   },
 ];
 
@@ -86,6 +96,7 @@ export default function Home() {
               ["Work", "#work"],
               ["About", "#about"],
               ["Activity", "#activity"],
+              ["Friends", "#friends"],
               ["Credits", "/credit"],
               ["Social", "#contact"],
             ].map(([label, href]) => (
@@ -258,6 +269,11 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="friends" className="section-anchor mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+          <SectionHeading title="Cool friends" note="People worth following." />
+          <Friends />
+        </section>
+
         <section id="contact" className="section-anchor mx-auto max-w-[1180px] px-5 py-20 sm:px-8 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div>
@@ -347,6 +363,12 @@ export default function Home() {
               </a>
             </nav>
           </div>
+
+          <div className="mt-10">
+            <span className="mono-label">Active in right now</span>
+            <ServerRail servers={servers} className="mt-4" />
+          </div>
+
           <div className="mt-9 flex flex-col gap-2 border-t border-border/70 pt-5 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <span>© 2026 Luhaidan Ibraheem</span>
             <span>Made with curiosity</span>
