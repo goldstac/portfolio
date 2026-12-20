@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, AtSign, Link2, Star } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { GithubIcon } from "@/components/github-icon";
 import { type ContactChannelItem } from "@/components/ui/contact-channels";
 import { ContactPanel } from "@/components/contact-panel";
@@ -50,26 +50,6 @@ const channels: ContactChannelItem[] = [
     tooltip: "Open X profile",
     icon: <XIcon className="size-4" />,
   },
-  {
-    id: "handle",
-    platform: "Handle",
-    handle: handle,
-    action: "copy",
-    copyValue: handle,
-    tooltip: "Copy handle",
-    shortcutKey: "h",
-    icon: <AtSign className="size-4" />,
-  },
-  {
-    id: "profile",
-    platform: "Profile link",
-    handle: "github.com/goldstac",
-    action: "copy",
-    copyValue: githubUrl,
-    tooltip: "Copy profile link",
-    shortcutKey: "g",
-    icon: <Link2 className="size-4" />,
-  },
 ];
 
 function SectionHeading({ title, note }: { title: string; note?: ReactNode }) {
@@ -107,7 +87,7 @@ export default function Home() {
               ["About", "#about"],
               ["Activity", "#activity"],
               ["Credits", "/credit"],
-              ["Contact", "#contact"],
+              ["Social", "#contact"],
             ].map(([label, href]) => (
               <a
                 key={href}
@@ -287,8 +267,7 @@ export default function Home() {
                 <span className="font-display italic text-primary">elsewhere.</span>
               </h2>
               <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground">
-                I like talking about software, tools, and ideas. Press h or g to copy a handle
-                or link.
+                I like talking about software, tools, and ideas.
               </p>
               <div className="mt-7">
                 <Button

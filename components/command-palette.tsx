@@ -44,7 +44,7 @@ const groups: { heading: string; items: Destination[] }[] = [
       { label: "Toolbox", hint: "Tools I reach for", icon: Layers3, id: "stack" },
       { label: "Activity", hint: "GitHub heatmap", icon: Activity, id: "activity" },
       { label: "Credits", hint: "Sticker artwork", icon: Award, href: "/credit" },
-      { label: "Contact", hint: "Say hello", icon: Mail, id: "contact" },
+      { label: "Social", hint: "Say hello", icon: Mail, id: "contact" },
     ],
   },
   {
