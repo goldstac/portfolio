@@ -43,11 +43,12 @@ type QuoteRevealProps = {
  * The quote's two-beat entrance: words rise in first, then a chromatic
  * sweep washes over the settled text. The overlay paints the quote's own
  * text color ahead of the edge and nothing behind it, so the sweep colors
- * the words without hiding them. Both beats replay on each viewport entry.
+ * the words without hiding them. The words replay on each viewport entry;
+ * the sweep latches after its first run — reload the page to see it again.
  */
 export function QuoteReveal({ text, sweepDelay = 2, className }: QuoteRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: false, amount: 0.4 });
+  const inView = useInView(ref, { once: true, amount: 0.4 });
   const reduce = useReducedMotion();
 
   return (
