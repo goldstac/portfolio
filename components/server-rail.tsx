@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+import { DiscordIcon } from "@/components/discord-icon";
 import { cn } from "@/lib/utils";
 
 export interface DiscordServer {
@@ -14,70 +16,106 @@ export interface DiscordServer {
   letter?: string;
   /** Icon background */
   color?: string;
+  members?: number;
+  online?: number;
+}
+
+const ONLINE = "#23a559";
+
+function formatCount(value: number) {
+  return value >= 1000 ? `${(value / 1000).toFixed(1).replace(/\.0$/, "")}K` : `${value}`;
 }
 
 /**
- * A Discord-style server strip for the footer: circular icons with a pill
- * that grows under the hovered one and a tooltip that names the server.
+ * One compact line: the label, a chip per server, and a live count. Chips
+ * invert to solid ink on hover while the arrow slides in.
  */
-export function ServerRail({ servers, className }: { servers: DiscordServer[]; className?: string }) {
+export function ServerRail({
+  servers,
+  label = "On Discord",
+  className,
+}: {
+  servers: DiscordServer[];
+  label?: string;
+  className?: string;
+}) {
   const reduce = useReducedMotion() ?? false;
 
   return (
-    <ul className={cn("flex flex-wrap items-start gap-5", className)}>
-      {servers.map((server, index) => (
-        <li key={server.name} className="relative">
+    <div className={cn("flex flex-wrap items-center gap-x-5 gap-y-3", className)}>
+      <span className="mono-label flex shrink-0 items-center gap-2">
+        <DiscordIcon className="size-3.5" />
+        {label}
+      </span>
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        {servers.map((server, index) => (
           <motion.a
+            key={server.name}
             href={server.href}
             target="_blank"
             rel="noreferrer"
             aria-label={`${server.name} on Discord`}
-            initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            title={server.members !== undefined ? `${formatCount(server.members)} members` : undefined}
+            initial={reduce ? false : { opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{
-              duration: 0.5,
-              delay: reduce ? 0 : index * 0.1,
+              duration: 0.4,
+              delay: reduce ? 0 : index * 0.08,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="group relative flex w-12 flex-col items-center gap-2.5 sm:w-14"
+            className="group flex items-center gap-2.5 border border-foreground/20 py-1.5 pl-1.5 pr-2.5 transition-colors duration-200 hover:bg-foreground hover:text-background sm:pr-3"
           >
-            {/* tooltip, Discord style */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded border border-border/70 bg-card px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-foreground opacity-0 shadow-[0_8px_24px_-18px_rgba(0,0,0,0.6)] transition-opacity duration-200 group-hover:opacity-100"
-            >
+            <span className="relative block size-7 shrink-0">
+              <span
+                className="relative flex size-full items-center justify-center overflow-hidden rounded-full bg-muted text-[10px] font-medium text-white ring-1 ring-inset ring-foreground/25 transition-shadow duration-200 group-hover:ring-background/40"
+                style={{
+                  // Neutral bed so a blue logo never melts into a blue disc
+                  backgroundColor: server.icon
+                    ? "var(--muted)"
+                    : (server.color ?? "var(--muted)"),
+                }}
+              >
+                {server.icon ? (
+                  <Image
+                    src={server.icon}
+                    alt={`${server.name} icon`}
+                    fill
+                    sizes="28px"
+                    className="object-cover"
+                  />
+                ) : (
+                  (server.letter ?? server.name.charAt(0)).toUpperCase()
+                )}
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-0 -right-0 size-2 rounded-full border border-background transition-colors duration-200 group-hover:border-foreground"
+                style={{ backgroundColor: ONLINE }}
+              />
+            </span>
+
+            <span className="max-w-[9.5rem] truncate text-[13px] font-medium tracking-[-0.01em] sm:max-w-none">
               {server.name}
             </span>
 
-            <span
-              className="relative flex size-11 items-center justify-center overflow-hidden rounded-full text-sm font-medium tracking-[-0.02em] text-white shadow-[0_3px_12px_-6px_rgba(0,0,0,0.5)] ring-1 ring-inset ring-foreground/30 transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:shadow-[0_6px_18px_-6px_rgba(0,0,0,0.55)] group-hover:ring-2 group-hover:ring-primary sm:size-14"
-              style={{
-                // Neutral bed so a blue logo never melts into a blue disc
-                backgroundColor: server.icon ? "var(--muted)" : (server.color ?? "var(--muted)"),
-              }}
-            >
-              {server.icon ? (
-                <Image
-                  src={server.icon}
-                  alt={`${server.name} icon`}
-                  fill
-                  sizes="56px"
-                  className="object-cover"
-                />
-              ) : (
-                (server.letter ?? server.name.charAt(0)).toUpperCase()
-              )}
-            </span>
+            {server.online !== undefined && (
+              <span className="hidden items-center gap-1.5 font-mono text-[9px] tracking-[0.14em] text-muted-foreground transition-colors duration-200 group-hover:text-background/60 sm:flex">
+                <span className="size-1.5 rounded-full" style={{ backgroundColor: ONLINE }} />
+                {formatCount(server.online)}
+              </span>
+            )}
 
-            {/* the pill: grows under whatever you point at */}
-            <span
-              aria-hidden="true"
-              className="h-1 w-2 rounded-full bg-primary opacity-0 transition-all duration-300 group-hover:w-6 group-hover:opacity-100"
-            />
+            <ArrowUpRight className="size-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-hover:text-background" />
           </motion.a>
-        </li>
-      ))}
-    </ul>
+        ))}
+      </div>
+
+      <span className="ml-auto flex shrink-0 items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
+        <span className="size-1.5 rounded-full" style={{ backgroundColor: ONLINE }} />
+        {servers.length} live
+      </span>
+    </div>
   );
 }
