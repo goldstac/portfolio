@@ -54,11 +54,16 @@ const servers: DiscordServer[] = [
     href: "https://discord.gg/tMUyV65ebM",
     icon: "https://cdn.discordapp.com/icons/1429026875946172459/179eac980db967cff2f83f66b6e09912.png?size=128",
     color: "#5865F2",
+    members: 759,
+    online: 127,
   },
   {
-    name: "Server two",
-    href: "https://discord.gg/replace-me",
-    color: "#3BA55D",
+    name: "The CodeVerse Hub",
+    href: "https://discord.gg/3xKFvKhuGR",
+    icon: "https://cdn.discordapp.com/icons/1263067254153805905/ab8d33f7b7518646dc381df855581ace.png?size=128",
+    color: "#5865F2",
+    members: 2425,
+    online: 300,
   },
 ];
 
@@ -301,6 +306,8 @@ export default function Home() {
               <ContactPanel channels={channels} />
             </div>
           </div>
+
+          <ServerRail servers={servers} className="mt-10" />
         </section>
 
         <section className="relative isolate overflow-hidden bg-foreground text-background">
@@ -362,11 +369,6 @@ export default function Home() {
                 Back to top ↑
               </a>
             </nav>
-          </div>
-
-          <div className="mt-10">
-            <span className="mono-label">Active in right now</span>
-            <ServerRail servers={servers} className="mt-4" />
           </div>
 
           <div className="mt-9 flex flex-col gap-2 border-t border-border/70 pt-5 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
