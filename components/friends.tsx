@@ -24,6 +24,8 @@ const FRIENDS: Friend[] = [
   { handle: "calebephrem" },
   { handle: "AdiKodez" },
   { handle: "radiumcoders" },
+  { handle: "youngcoder45" },
+  { handle: "skullvension" },
 ];
 
 /** Loose enough to drift, tight enough to settle before the next move. */
@@ -178,7 +180,7 @@ export function Friends() {
   const reduce = useReducedMotion() ?? false;
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {FRIENDS.map(({ handle }, index) => (
         <FriendCard key={handle} handle={handle} index={index} reduce={reduce} />
       ))}
