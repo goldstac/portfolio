@@ -237,9 +237,41 @@ body::after {
   animation: friend-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
+/* Marquee ticker: the track holds two identical rows and slides by exactly
+   half its width, so the loop has no seam. Pauses on hover. */
+@keyframes marquee-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-slide var(--marquee-duration, 38s) linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Rotating print stamp */
+@keyframes stamp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stamp-spin {
+  animation: stamp-spin 24s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .friend-orbit,
-  .group:hover .friend-ping {
+  .group:hover .friend-ping,
+  .marquee-track,
+  .stamp-spin {
     animation: none;
   }
 }
