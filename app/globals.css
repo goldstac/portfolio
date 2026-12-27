@@ -264,7 +264,7 @@ body::after {
 }
 
 .stamp-spin {
-  animation: stamp-spin 24s linear infinite;
+  animation: stamp-spin 70s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

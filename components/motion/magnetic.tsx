@@ -14,7 +14,7 @@ const SPRING = { stiffness: 240, damping: 18, mass: 0.4 };
 export function Magnetic({
   children,
   className,
-  strength = 0.32,
+  strength = 0.16,
 }: {
   children: ReactNode;
   className?: string;

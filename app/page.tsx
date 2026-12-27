@@ -25,6 +25,7 @@ import { TiltCard } from "@/components/motion/tilt-card";
 import { Marquee } from "@/components/marquee";
 import { Stamp } from "@/components/stamp";
 import { CursorFollower } from "@/components/cursor";
+import { DoodlesAvatar } from "@winkfold/avatars/doodles";
 import { DaisyCat, HeartCat } from "trazo-stickers";
 import { githubContributions } from "@/lib/github-contributions";
 import { repositories } from "@/lib/repositories";
@@ -201,8 +202,18 @@ export default function Home() {
 
             <div className="relative flex flex-wrap items-start justify-between gap-6">
               <Reveal className="flex flex-wrap items-center gap-3">
-                <span className="border-2 border-foreground px-2.5 py-1 text-sm font-medium tracking-[-0.02em]">
-                  Hello, I&apos;m Luhaidan Ibraheem 👋
+                <span className="flex items-center gap-3 border-2 border-foreground bg-card py-1 pl-1 pr-3.5">
+                  <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-foreground/15">
+                    <DoodlesAvatar
+                      name="Luhaidan Ibraheem"
+                      size={40}
+                      interactive
+                      motion="hover"
+                    />
+                  </span>
+                  <span className="text-sm font-medium tracking-[-0.02em]">
+                    Hello, I&apos;m Luhaidan Ibraheem 👋
+                  </span>
                 </span>
                 <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
                   online as li productions
@@ -217,10 +228,10 @@ export default function Home() {
               aria-hidden="true"
               className="pointer-events-none absolute right-[9%] top-[46%] hidden items-end gap-2 md:flex"
             >
-              <Parallax offset={26}>
+              <Parallax offset={14}>
                 <HeartCat size={72} rotate={-10} />
               </Parallax>
-              <Parallax offset={44}>
+              <Parallax offset={24}>
                 <DaisyCat size={78} rotate={7} />
               </Parallax>
             </div>
@@ -422,7 +433,7 @@ export default function Home() {
         <Marquee
           items={["li productions", "random things on the internet", "made with curiosity", "see you around"]}
           reverse
-          duration={44}
+          duration={75}
           separator="★"
           className="border-b-2 border-foreground/85 bg-primary/10 py-4 font-display text-[clamp(1.4rem,3.5vw,2.4rem)] italic tracking-[-0.03em] text-foreground/90"
         />

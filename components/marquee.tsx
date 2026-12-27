@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export interface MarqueeProps {
   items: string[];
   className?: string;
-  /** Seconds for one full loop. Default: 38 */
+  /** Seconds for one full loop. Default: 60 */
   duration?: number;
   /** Run right-to-left instead. Default: false */
   reverse?: boolean;
@@ -23,7 +23,7 @@ export interface MarqueeProps {
 export function Marquee({
   items,
   className,
-  duration = 38,
+  duration = 60,
   reverse = false,
   separator = "✦",
   label,

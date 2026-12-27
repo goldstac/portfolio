@@ -14,7 +14,7 @@ const SPRING = { stiffness: 220, damping: 20, mass: 0.5 };
 export function TiltCard({
   children,
   className,
-  max = 6,
+  max = 3.5,
 }: {
   children: ReactNode;
   className?: string;
