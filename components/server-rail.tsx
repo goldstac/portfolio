@@ -32,7 +32,7 @@ function formatCount(value: number) {
  */
 export function ServerRail({
   servers,
-  label = "On Discord",
+  label = "Discord servers I hang out in",
   className,
 }: {
   servers: DiscordServer[];
@@ -43,7 +43,7 @@ export function ServerRail({
 
   return (
     <div className={cn("flex flex-wrap items-center gap-x-5 gap-y-3", className)}>
-      <span className="mono-label flex shrink-0 items-center gap-2">
+      <span className="mono-label flex min-w-0 items-center gap-2">
         <DiscordIcon className="size-3.5" />
         {label}
       </span>

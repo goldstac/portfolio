@@ -24,8 +24,7 @@ import { Counter } from "@/components/motion/counter";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { Marquee } from "@/components/marquee";
 import { Stamp } from "@/components/stamp";
-import { CursorFollower } from "@/components/cursor";
-import { DaisyCat, HeartCat } from "trazo-stickers";
+import { BowtieCat, CheeringCat, DaisyCat, HeartCat, HuggingCats } from "trazo-stickers";
 import { githubContributions } from "@/lib/github-contributions";
 import { repositories } from "@/lib/repositories";
 
@@ -84,22 +83,28 @@ const sections = [
   ["Social", "#contact"],
 ] as const;
 
-function SectionHeading({ title, note }: { title: string; note?: ReactNode }) {
+function SectionHeading({ title, note, sticker }: { title: string; note?: ReactNode; sticker?: ReactNode }) {
   return (
     <Reveal className="mb-10 flex flex-col gap-4 border-b-2 border-foreground/85 pb-5 sm:flex-row sm:items-end sm:justify-between">
       <h2 className="text-[clamp(2.1rem,5vw,3.4rem)] font-medium leading-[0.95] tracking-[-0.055em]">
         {title}
-        <svg aria-hidden="true" viewBox="0 0 92 24" className="ml-4 inline-block w-[1.55em] align-middle text-primary">
-          <path
-            className="ink-wave"
-            d="M2 18 Q13 -8 24 12 T46 12 T68 12 T90 6"
-            pathLength="1"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="4"
-            strokeLinecap="round"
-          />
-        </svg>
+        {sticker ? (
+          <span aria-hidden="true" className="ml-3 inline-block align-middle">
+            {sticker}
+          </span>
+        ) : (
+          <svg aria-hidden="true" viewBox="0 0 92 24" className="ml-4 inline-block w-[1.55em] align-middle text-primary">
+            <path
+              className="ink-wave"
+              d="M2 18 Q13 -8 24 12 T46 12 T68 12 T90 6"
+              pathLength="1"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+          </svg>
+        )}
       </h2>
       {note && (
         <p className="max-w-sm font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-muted-foreground sm:text-right">
@@ -146,7 +151,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <CursorFollower />
       <header className="sticky top-0 z-40 border-b-2 border-foreground/85 bg-background/90 backdrop-blur-md">
         <ScrollProgress />
         <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-4 px-5 sm:px-8">
@@ -336,6 +340,9 @@ export default function Home() {
                       sizes="(min-width: 1024px) 42vw, 100vw"
                       className="object-cover object-center grayscale-[0.18] transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.015] group-hover:grayscale-0"
                     />
+                    <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 motion-safe:transition-transform motion-safe:group-hover:-rotate-6">
+                      <BowtieCat size={80} rotate={-9} />
+                    </span>
                   </div>
                   <figcaption className="mt-4 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
                     <span>Off-screen</span>
@@ -369,7 +376,11 @@ export default function Home() {
         </section>
 
         <section id="friends" className="section-anchor mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
-          <SectionHeading title="Cool friends" note="People worth following." />
+          <SectionHeading
+            title="Cool friends"
+            note="People worth following."
+            sticker={<HuggingCats size={58} rotate={6} />}
+          />
           <Friends />
         </section>
 
@@ -391,10 +402,13 @@ export default function Home() {
                   <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground">
                     I like talking about software, tools, and ideas.
                   </p>
-                  <div className="mt-8">
+                  <div className="mt-8 flex items-center gap-5">
                     <BrutButton href={socialUrl} external>
                       Say hello <ArrowUpRight className="size-4" />
                     </BrutButton>
+                    <span aria-hidden="true" className="motion-safe:transition-transform motion-safe:hover:rotate-12">
+                      <CheeringCat size={64} rotate={9} />
+                    </span>
                   </div>
                 </Reveal>
               </div>
