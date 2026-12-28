@@ -194,26 +194,14 @@ export default function Home() {
 
       <main>
         <section id="top" className="section-anchor border-b-2 border-foreground/85">
-          <div className="relative mx-auto max-w-[1180px] px-5 pb-10 pt-16 sm:px-8 sm:pt-24">
+          <div className="relative mx-auto max-w-[1180px] px-5 py-16 sm:px-8 sm:py-24">
             <div
               aria-hidden="true"
               className="blueprint-bg pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
             />
 
-            <div className="relative flex flex-wrap items-start justify-between gap-6">
-              <Reveal className="flex flex-wrap items-center gap-3">
-                <span className="flex items-center gap-3 border-2 border-foreground bg-card py-1 pl-1 pr-3.5">
-                  <svg aria-hidden="true" viewBox="0 0 40 40" className="ink-sun size-9 shrink-0 text-primary">
-                    {Array.from({ length: 8 }, (_, i) => (
-                      <path key={i} d="M20 2v36" stroke="currentColor" strokeWidth="4" transform={`rotate(${i * 22.5} 20 20)`} />
-                    ))}
-                  </svg>
-                  <span className="text-sm font-medium tracking-[-0.02em]">
-                    Hello, I&apos;m Luhaidan Ibraheem 👋
-                  </span>
-                </span>
-              </Reveal>
-              <Reveal delay={0.5} className="hidden lg:block">
+            <div className="absolute right-8 top-12 hidden lg:block">
+              <Reveal delay={0.5}>
                 <Stamp className="text-foreground/80" />
               </Reveal>
             </div>
@@ -234,35 +222,31 @@ export default function Home() {
               </Parallax>
             </div>
 
-            <h1 aria-label="Web apps &amp; CLI tools" className="relative mt-10 max-w-[14ch] text-[clamp(2.75rem,9.5vw,7.75rem)] font-medium leading-[0.9] tracking-[-0.065em]">
+            <h1
+              aria-label="Hi, I’m Luhaidan Ibraheem."
+              className="relative w-fit text-[clamp(3rem,17vw,8.5rem)] font-medium leading-[0.96] tracking-[-0.065em]"
+            >
+              <span className="mb-4 flex items-center gap-3 text-[clamp(1.5rem,3vw,2.25rem)] leading-tight tracking-[-0.04em]">
+                <svg aria-hidden="true" viewBox="0 0 40 40" className="ink-sun size-9 shrink-0 text-primary">
+                  {Array.from({ length: 8 }, (_, i) => (
+                    <path key={i} d="M20 2v36" stroke="currentColor" strokeWidth="4" transform={`rotate(${i * 22.5} 20 20)`} />
+                  ))}
+                </svg>
+                Hi, I’m
+              </span>
               <TextReveal
-                as="span"
-                text="Web apps"
+                text="Luhaidan"
                 className="block"
-                stagger={0.07}
                 blur={2}
                 yOffset="20%"
               />
-              <span className="block">
-                <TextReveal
-                  as="span"
-                  text="&amp;"
-                  className="inline-block"
-                  delay={0.16}
-                  stagger={0.07}
-                  blur={2}
-                  yOffset="20%"
-                />
-                <TextReveal
-                  as="span"
-                  text="CLI tools"
-                  className="ml-[0.16em] inline-block font-display italic tracking-[-0.03em] text-primary"
-                  delay={0.26}
-                  stagger={0.07}
-                  blur={2}
-                  yOffset="20%"
-                />
-              </span>
+              <TextReveal
+                text="Ibraheem."
+                className="block font-display italic tracking-[-0.04em] text-primary"
+                delay={0.14}
+                blur={2}
+                yOffset="20%"
+              />
             </h1>
 
             <Reveal delay={0.15} className="relative mt-9">
