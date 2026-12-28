@@ -22,7 +22,7 @@ export interface ContactChannelItem {
   action?: ContactChannelAction;
   /** Text placed on the clipboard when `action` is `"copy"`. */
   copyValue?: string;
-  /** Tooltip label. Falls back to `"copy"` / the platform name. */
+  /** Tooltip label. Falls back to `"Copy"` / the platform name. */
   tooltip?: string;
   /** Single keyboard key that triggers the copy action. */
   shortcutKey?: string;
@@ -33,6 +33,8 @@ export interface ContactChannelsProps {
   items: ContactChannelItem[];
   /** Grid column count (collapses to one column on small screens). */
   columns?: 1 | 2 | 3;
+  /** Optional public URL for a sound played after a successful copy. */
+  copySoundSrc?: string;
   className?: string;
 }
 
@@ -51,9 +53,22 @@ function Kbd({ children }: { children: ReactNode }) {
   );
 }
 
+function playCopySound(src?: string) {
+  if (!src || typeof window === "undefined") return;
+
+  try {
+    const audio = new Audio(src);
+    audio.volume = 0.35;
+    void audio.play().catch(() => {});
+  } catch {
+    // Audio is optional feedback; clipboard success must not depend on it.
+  }
+}
+
 export function ContactChannels({
   items,
   columns = 2,
+  copySoundSrc,
   className,
 }: ContactChannelsProps) {
   const [copied, setCopied] = useState<Record<string, boolean>>({});
@@ -67,13 +82,16 @@ export function ContactChannels({
     if (!item.copyValue) {
       return;
     }
-    navigator.clipboard.writeText(item.copyValue);
+    navigator.clipboard
+      .writeText(item.copyValue)
+      .then(() => playCopySound(copySoundSrc))
+      .catch(() => {});
     setCopied((prev) => ({ ...prev, [item.id]: true }));
     window.setTimeout(
       () => setCopied((prev) => ({ ...prev, [item.id]: false })),
       2000,
     );
-  }, []);
+  }, [copySoundSrc]);
 
   // Single-key copy shortcuts. Ignored while typing in editable targets.
   useEffect(() => {
@@ -166,18 +184,10 @@ export function ContactChannels({
         if (isCopyAction) {
           return (
             <Tooltip key={item.id}>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  onClick={() => handleCopy(item)}
-                  className="group block w-full border-b border-r border-dashed text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 focus-visible:ring-offset-0"
-                >
-                  {cellContent}
-                </button>
-              </TooltipTrigger>
+              <TooltipTrigger render={<button type="button" onClick={() => handleCopy(item)} className="group block w-full border-b border-r border-dashed text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 focus-visible:ring-offset-0" />}>{cellContent}</TooltipTrigger>
               <TooltipContent>
                 <p>
-                  {isCopied ? "copied!" : item.tooltip ?? "copy"}
+                  {isCopied ? "Copied!" : item.tooltip ?? "Copy"}
                   {item.shortcutKey ? <Kbd>{item.shortcutKey}</Kbd> : null}
                 </p>
               </TooltipContent>
@@ -187,16 +197,7 @@ export function ContactChannels({
 
         return (
           <Tooltip key={item.id}>
-            <TooltipTrigger asChild>
-              <a
-                href={item.href ?? "#"}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block border-b border-r border-dashed focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 focus-visible:ring-offset-0"
-              >
-                {cellContent}
-              </a>
-            </TooltipTrigger>
+            <TooltipTrigger render={<a href={item.href ?? "#"} target="_blank" rel="noopener noreferrer" className="group block border-b border-r border-dashed focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground/20 focus-visible:ring-offset-0" />}>{cellContent}</TooltipTrigger>
             <TooltipContent>
               <p>{item.tooltip ?? item.platform}</p>
             </TooltipContent>

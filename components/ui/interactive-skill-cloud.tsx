@@ -3,6 +3,7 @@
 import { cn } from "@/lib/utils";
 import Matter from "matter-js";
 import {
+  type CSSProperties,
   type RefObject,
   type ReactNode,
   useEffect,
@@ -15,6 +16,8 @@ export interface SkillCloudItem {
   name: string;
   /** Optional icon rendered inside the pill. Any React node works. */
   icon?: ReactNode;
+  /** Accent color exposed to the pill as `--pill-accent`. */
+  accent?: string;
 }
 
 export interface InteractiveSkillCloudProps {
@@ -28,6 +31,8 @@ export interface InteractiveSkillCloudProps {
    */
   gravity?: number;
   className?: string;
+  /** Extra classes applied to each pill, for custom theming. */
+  pillClassName?: string;
   /** Optional overlay or background content rendered inside the arena. */
   children?: ReactNode;
 }
@@ -49,19 +54,36 @@ function getAnimationServerSnapshot() {
   return false;
 }
 
+let sharedCtx: CanvasRenderingContext2D | null = null;
+const measureCache = new Map<string, { width: number; height: number }>();
+
 /** Width a pill needs for its icon + label, in px. */
 function measureName(name: string): { width: number; height: number } {
-  const ctx = document.createElement("canvas").getContext("2d");
-  if (!ctx) {
+  const cached = measureCache.get(name);
+  if (cached) return cached;
+
+  if (typeof document === "undefined") {
     return { width: 140, height: 34 };
   }
-  ctx.font = `600 12px ${FONT_STACK}`;
-  const textWidth = Math.ceil(ctx.measureText(name).width);
-  return {
+
+  if (!sharedCtx) {
+    const canvas = document.createElement("canvas");
+    sharedCtx = canvas.getContext("2d");
+  }
+
+  if (!sharedCtx) {
+    return { width: 140, height: 34 };
+  }
+
+  sharedCtx.font = `600 12px ${FONT_STACK}`;
+  const textWidth = Math.ceil(sharedCtx.measureText(name).width);
+  const result = {
     // 16px icon + 12px gap + label + 2 * 12px padding
     width: Math.max(56, 16 + 12 + textWidth + 24),
     height: 34,
   };
+  measureCache.set(name, result);
+  return result;
 }
 
 function spawnPosition(width: number, height: number, falling: boolean) {
@@ -78,6 +100,7 @@ export function InteractiveSkillCloud({
   height = 360,
   gravity = 1,
   className,
+  pillClassName,
   children,
 }: InteractiveSkillCloudProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -102,7 +125,11 @@ export function InteractiveSkillCloud({
           {items.map((item) => (
             <span
               key={item.id}
-              className="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 font-mono text-xs font-medium text-foreground"
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 font-mono text-xs font-medium text-foreground",
+                pillClassName,
+              )}
+              style={{ "--pill-accent": item.accent } as CSSProperties}
             >
               {item.icon}
               {item.name}
@@ -117,6 +144,7 @@ export function InteractiveSkillCloud({
           items={items}
           height={height}
           gravity={gravity}
+          pillClassName={pillClassName}
         />
       ) : null}
     </div>
@@ -128,12 +156,14 @@ interface PhysicsLayerProps {
   items: SkillCloudItem[];
   height: number;
   gravity: number;
+  pillClassName?: string;
 }
 function PhysicsLayer({
   containerRef,
   items,
   height,
   gravity,
+  pillClassName,
 }: PhysicsLayerProps) {
   const pointerRef = useRef<HTMLDivElement>(null);
 
@@ -267,13 +297,42 @@ function PhysicsLayer({
     ro.observe(container);
 
     const runner = Matter.Runner.create();
-    Matter.Runner.run(runner, engine);
+    let isRunning = false;
+
+    const startRunner = () => {
+      if (!isRunning) {
+        Matter.Runner.run(runner, engine);
+        isRunning = true;
+      }
+    };
+
+    const stopRunner = () => {
+      if (isRunning) {
+        Matter.Runner.stop(runner);
+        isRunning = false;
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        if (entry?.isIntersecting) {
+          startRunner();
+        } else {
+          stopRunner();
+        }
+      },
+      { rootMargin: "100px" },
+    );
+    io.observe(container);
+
     Matter.Events.on(engine, "afterUpdate", syncPills);
 
     return () => {
+      io.disconnect();
       ro.disconnect();
       Matter.Events.off(engine, "afterUpdate", syncPills);
-      Matter.Runner.stop(runner);
+      stopRunner();
       Matter.Composite.clear(engine.world, false);
       Matter.Engine.clear(engine);
     };
@@ -285,7 +344,7 @@ function PhysicsLayer({
         ref={pointerRef}
         className="absolute inset-0 z-10 h-full w-full cursor-grab active:cursor-grabbing"
       />
-      {/* DOM pills — rendered here, moved by physics, inert to events.
+      {/* DOM pills: rendered here, moved by physics, inert to events.
           The overlay above them owns pointer input. */}
       <div className="pointer-events-none absolute inset-0 z-0">
         {items.map((item) => {
@@ -294,13 +353,19 @@ function PhysicsLayer({
             <div
               key={item.id}
               data-pill={item.id}
-              className="absolute left-0 top-0 flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 font-mono text-xs font-medium text-foreground will-change-transform"
-              style={{
-                width: dims.width,
-                height: dims.height,
-                transformOrigin: "center",
-                transform: "translate3d(-9999px, -9999px, 0)",
-              }}
+              className={cn(
+                "absolute left-0 top-0 flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 font-mono text-xs font-medium text-foreground will-change-transform",
+                pillClassName,
+              )}
+              style={
+                {
+                  "--pill-accent": item.accent,
+                  width: dims.width,
+                  height: dims.height,
+                  transformOrigin: "center",
+                  transform: "translate3d(-9999px, -9999px, 0)",
+                } as CSSProperties
+              }
             >
               {item.icon}
               <span className="truncate">{item.name}</span>
