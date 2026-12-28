@@ -256,26 +256,10 @@ body::after {
   animation-play-state: paused;
 }
 
-/* Rotating print stamp */
-@keyframes stamp-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.stamp-spin {
-  animation: stamp-spin 70s linear infinite paused;
-}
-
-.stamp:hover .stamp-spin {
-  animation-play-state: running;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .friend-orbit,
   .group:hover .friend-ping,
-  .marquee-track,
-  .stamp-spin {
+  .marquee-track {
     animation: none;
   }
 }

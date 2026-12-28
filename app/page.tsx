@@ -21,7 +21,6 @@ import { Magnetic } from "@/components/motion/magnetic";
 import { Parallax } from "@/components/motion/parallax";
 import { Counter } from "@/components/motion/counter";
 import { TiltCard } from "@/components/motion/tilt-card";
-import { Stamp } from "@/components/stamp";
 import { BowtieCat, CheeringCat, DaisyCat, HeartCat, HuggingCats } from "trazo-stickers";
 import { githubContributions } from "@/lib/github-contributions";
 import { repositories } from "@/lib/repositories";
@@ -199,12 +198,6 @@ export default function Home() {
               aria-hidden="true"
               className="blueprint-bg pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
             />
-
-            <div className="absolute right-8 top-12 hidden lg:block">
-              <Reveal delay={0.5}>
-                <Stamp className="text-foreground/80" />
-              </Reveal>
-            </div>
 
             <div
               aria-hidden="true"
