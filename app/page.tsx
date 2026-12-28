@@ -327,7 +327,7 @@ export default function Home() {
                 </Reveal>
                 <Reveal delay={0.1}>
                   <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground">
-                    I like talking about software, tools, and ideas.
+                    I like talking about software, tools, ideas, and whatever else is on your mind.
                   </p>
                 </Reveal>
               </div>
