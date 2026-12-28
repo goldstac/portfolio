@@ -279,3 +279,78 @@ body::after {
     animation: none;
   }
 }
+
+.cat-orbit span {
+  offset-path: ellipse(50% 50% at 50% 50%);
+  offset-distance: 4%;
+}
+
+.cat-orbit span + span {
+  offset-distance: 54%;
+}
+
+.ink-signature::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 0.22em;
+  border-top: 0.065em solid currentColor;
+  border-radius: 50%;
+  transform: rotate(-3deg);
+  transform-origin: left;
+}
+
+@keyframes orbit-lap {
+  to { offset-distance: 100%; }
+}
+
+@keyframes sun-turn {
+  from { transform: rotate(-90deg) scale(0.4); }
+  to { transform: rotate(0) scale(1); }
+}
+
+@keyframes draw-wave {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes sign-name {
+  from { transform: rotate(-3deg) scaleX(0); }
+  to { transform: rotate(-3deg) scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ink-sun {
+    animation: sun-turn 850ms cubic-bezier(.2,.8,.3,1) 150ms backwards;
+    transition: rotate 500ms ease-out;
+  }
+
+  .ink-sun:hover {
+    rotate: 90deg;
+  }
+
+  .cat-orbit span {
+    offset-distance: 0%;
+    animation: orbit-lap 18s linear infinite;
+  }
+
+  .cat-orbit span + span {
+    offset-distance: 0%;
+    animation-delay: -9s;
+  }
+
+  @supports (animation-timeline: view()) {
+    .ink-wave {
+      stroke-dasharray: 1;
+      animation: draw-wave linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .ink-signature::after {
+      animation: sign-name linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}

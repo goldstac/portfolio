@@ -25,7 +25,6 @@ import { TiltCard } from "@/components/motion/tilt-card";
 import { Marquee } from "@/components/marquee";
 import { Stamp } from "@/components/stamp";
 import { CursorFollower } from "@/components/cursor";
-import { DoodlesAvatar } from "@winkfold/avatars/doodles";
 import { DaisyCat, HeartCat } from "trazo-stickers";
 import { githubContributions } from "@/lib/github-contributions";
 import { repositories } from "@/lib/repositories";
@@ -90,6 +89,17 @@ function SectionHeading({ title, note }: { title: string; note?: ReactNode }) {
     <Reveal className="mb-10 flex flex-col gap-4 border-b-2 border-foreground/85 pb-5 sm:flex-row sm:items-end sm:justify-between">
       <h2 className="text-[clamp(2.1rem,5vw,3.4rem)] font-medium leading-[0.95] tracking-[-0.055em]">
         {title}
+        <svg aria-hidden="true" viewBox="0 0 92 24" className="ml-4 inline-block w-[1.55em] align-middle text-primary">
+          <path
+            className="ink-wave"
+            d="M2 18 Q13 -8 24 12 T46 12 T68 12 T90 6"
+            pathLength="1"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+        </svg>
       </h2>
       {note && (
         <p className="max-w-sm font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-muted-foreground sm:text-right">
@@ -196,14 +206,11 @@ export default function Home() {
             <div className="relative flex flex-wrap items-start justify-between gap-6">
               <Reveal className="flex flex-wrap items-center gap-3">
                 <span className="flex items-center gap-3 border-2 border-foreground bg-card py-1 pl-1 pr-3.5">
-                  <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-foreground/15">
-                    <DoodlesAvatar
-                      name="Luhaidan Ibraheem"
-                      size={40}
-                      interactive
-                      motion="hover"
-                    />
-                  </span>
+                  <svg aria-hidden="true" viewBox="0 0 40 40" className="ink-sun size-9 shrink-0 text-primary">
+                    {Array.from({ length: 8 }, (_, i) => (
+                      <path key={i} d="M20 2v36" stroke="currentColor" strokeWidth="4" transform={`rotate(${i * 22.5} 20 20)`} />
+                    ))}
+                  </svg>
                   <span className="text-sm font-medium tracking-[-0.02em]">
                     Hello, I&apos;m Luhaidan Ibraheem 👋
                   </span>
@@ -221,6 +228,10 @@ export default function Home() {
               aria-hidden="true"
               className="pointer-events-none absolute right-[9%] top-[46%] hidden items-end gap-2 lg:flex"
             >
+              <div className="cat-orbit absolute inset-x-[-32%] inset-y-[-15%] -rotate-12 rounded-[50%] border border-foreground/30">
+                <span className="absolute size-3 rounded-full bg-primary" />
+                <span className="absolute size-2 rounded-full bg-foreground" />
+              </div>
               <Parallax offset={14}>
                 <HeartCat size={72} rotate={-10} />
               </Parallax>
@@ -336,7 +347,7 @@ export default function Home() {
 
             <Reveal delay={0.12} className="flex flex-col justify-center">
               <h2 className="text-[clamp(2.2rem,5vw,3.6rem)] font-medium leading-[0.95] tracking-[-0.05em]">
-                Hi, I&apos;m <span className="font-display italic text-primary">Luhaidan</span>.
+                Hi, I&apos;m <span className="ink-signature relative inline-block font-display italic text-primary">Luhaidan</span>.
               </h2>
               <div className="mt-6 max-w-lg space-y-4 text-[15px] leading-relaxed text-muted-foreground">
                 <p>

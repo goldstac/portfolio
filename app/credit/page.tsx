@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DoodlesAvatar } from "@winkfold/avatars/doodles";
 import {
   DaisyCat,
   Dolphin,
@@ -83,27 +82,6 @@ export default function CreditPage() {
               beui.dev
             </a>
             .
-          </p>
-          <p className="flex items-center gap-3">
-            <DoodlesAvatar
-              name="Luhaidan Ibraheem"
-              size={36}
-              interactive
-              motion="hover"
-              className="shrink-0"
-            />
-            <span>
-              The animated avatar is from{" "}
-              <a
-                href="https://winkfold.dev"
-                target="_blank"
-                rel="noreferrer"
-                className="link-underline text-foreground"
-              >
-                winkfold.dev
-              </a>{" "}
-              — a face generated from a name, with eyes that follow your cursor.
-            </span>
           </p>
         </div>
       </div>
