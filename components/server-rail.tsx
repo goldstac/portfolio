@@ -27,7 +27,7 @@ function formatCount(value: number) {
 }
 
 /**
- * One compact line: the label, a chip per server, and a live count. Chips
+ * One compact line: the label, and a chip per server. Chips
  * invert to solid ink on hover while the arrow slides in.
  */
 export function ServerRail({
@@ -111,11 +111,6 @@ export function ServerRail({
           </motion.a>
         ))}
       </div>
-
-      <span className="ml-auto flex shrink-0 items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
-        <span className="size-1.5 rounded-full" style={{ backgroundColor: ONLINE }} />
-        {servers.length} live
-      </span>
     </div>
   );
 }

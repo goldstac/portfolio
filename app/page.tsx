@@ -112,23 +112,16 @@ function SectionHeading({ title, sticker }: { title: string; sticker?: ReactNode
 function BrutButton({
   href,
   children,
-  external = false,
 }: {
   href: string;
   children: ReactNode;
-  external?: boolean;
 }) {
   return (
     <Magnetic>
       <Button
         size="lg"
         nativeButton={false}
-        render={
-          <a
-            href={href}
-            {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-          />
-        }
+        render={<a href={href} />}
         className="h-12 rounded-none border-2 border-foreground px-6 font-mono text-[11px] uppercase tracking-[0.16em] shadow-[6px_6px_0_0_var(--foreground)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_0_var(--foreground)] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_0_var(--foreground)]"
       >
         {children}
@@ -266,20 +259,20 @@ export default function Home() {
         </section>
 
         <section id="about" className="section-anchor border-y-2 border-foreground/85">
-          <div className="mx-auto grid max-w-[1180px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.9fr_1fr] lg:gap-16 lg:py-24">
+          <div className="mx-auto grid max-w-[900px] items-center gap-7 px-5 py-10 sm:grid-cols-[min(32vw,260px)_1fr] sm:gap-12 sm:px-8 sm:py-12">
             <Reveal>
-              <TiltCard className="max-w-[440px] lg:max-w-none" max={4}>
+              <TiltCard className="max-w-[200px] sm:max-w-none" max={4}>
                 <figure className="group min-w-0">
                   <div className="relative aspect-[4/5] overflow-hidden border-2 border-foreground bg-muted shadow-[10px_10px_0_0_var(--foreground)] transition-shadow duration-300 group-hover:shadow-[14px_14px_0_0_var(--foreground)]">
                     <Image
                       src="/portrait.png"
                       alt="Luhaidan Ibraheem"
                       fill
-                      sizes="(min-width: 1024px) 42vw, 100vw"
+                      sizes="(min-width: 640px) min(32vw, 260px), 200px"
                       className="object-cover object-center grayscale-[0.18] transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.015] group-hover:grayscale-0"
                     />
                     <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 motion-safe:transition-transform motion-safe:group-hover:-rotate-6">
-                      <BowtieCat size={80} rotate={-9} />
+                      <BowtieCat size={52} rotate={-9} />
                     </span>
                   </div>
                   <figcaption className="mt-4 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
@@ -291,12 +284,11 @@ export default function Home() {
             </Reveal>
 
             <Reveal delay={0.12} className="flex flex-col justify-center">
-              <h2 className="text-[clamp(2.2rem,5vw,3.6rem)] font-medium leading-[0.95] tracking-[-0.05em]">
+              <h2 className="text-[clamp(1.875rem,4vw,2.75rem)] font-medium leading-[0.95] tracking-[-0.05em]">
                 Hi, I&apos;m <span className="ink-signature relative inline-block font-display italic text-primary">Luhaidan</span>.
               </h2>
-              <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-                I go by li productions online. One of my projects is SyntheraQr CLI,
-                a Rust tool for generating and previewing QR codes in the terminal.
+              <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+                I go by li productions online.
               </p>
             </Reveal>
           </div>
@@ -326,6 +318,9 @@ export default function Home() {
                 <Reveal>
                   <h2 className="text-[clamp(2.7rem,7vw,5.5rem)] font-medium leading-[0.93] tracking-[-0.055em]">
                     Find me
+                    <span aria-hidden="true" className="ml-3 inline-block align-middle motion-safe:transition-transform motion-safe:hover:rotate-12">
+                      <CheeringCat size={54} rotate={9} />
+                    </span>
                     <br />
                     <span className="font-display italic text-primary">elsewhere.</span>
                   </h2>
@@ -334,14 +329,6 @@ export default function Home() {
                   <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground">
                     I like talking about software, tools, and ideas.
                   </p>
-                  <div className="mt-8 flex items-center gap-5">
-                    <BrutButton href={socialUrl} external>
-                      Say hello <ArrowUpRight className="size-4" />
-                    </BrutButton>
-                    <span aria-hidden="true" className="motion-safe:transition-transform motion-safe:hover:rotate-12">
-                      <CheeringCat size={64} rotate={9} />
-                    </span>
-                  </div>
                 </Reveal>
               </div>
 
