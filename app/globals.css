@@ -264,7 +264,11 @@ body::after {
 }
 
 .stamp-spin {
-  animation: stamp-spin 70s linear infinite;
+  animation: stamp-spin 70s linear infinite paused;
+}
+
+.stamp:hover .stamp-spin {
+  animation-play-state: running;
 }
 
 @media (prefers-reduced-motion: reduce) {

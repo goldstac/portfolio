@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * A circular print stamp: text bent around a ring, spinning slowly, with an
+ * A circular print stamp: text bent around a ring, spinning slowly on hover, with an
  * asterisk in the middle. Pure SVG, so it stays crisp at any size.
  */
 export function Stamp({

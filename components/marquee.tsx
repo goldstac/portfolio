@@ -29,7 +29,7 @@ export function Marquee({
   label,
 }: MarqueeProps) {
   const row = (
-    <div className="flex shrink-0 items-center" aria-hidden={label ? "true" : undefined}>
+    <div className="flex min-w-screen shrink-0 items-center justify-around" aria-hidden={label ? "true" : undefined}>
       {items.map((item, index) => (
         <span key={`${item}-${index}`} className="flex items-center">
           <span className="whitespace-nowrap px-5 sm:px-7">{item}</span>
@@ -44,7 +44,8 @@ export function Marquee({
   return (
     <div
       className={cn("marquee relative overflow-hidden", className)}
-      role={label ? "marquee" : "presentation"}
+      aria-hidden={!label}
+      role={label ? "marquee" : undefined}
       aria-label={label}
       style={{ "--marquee-duration": `${duration}s` } as CSSProperties}
     >

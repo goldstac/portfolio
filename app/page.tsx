@@ -76,14 +76,14 @@ const servers: DiscordServer[] = [
   },
 ];
 
-const heroTicker = [
-  "Small software",
-  "Built well",
-  "Fast · obvious · alive",
-  "Random things on the internet",
-  "GitHub first",
-  "li productions",
-];
+const sections = [
+  ["Work", "#work"],
+  ["About", "#about"],
+  ["Activity", "#activity"],
+  ["Friends", "#friends"],
+  ["Credits", "/credit"],
+  ["Social", "#contact"],
+] as const;
 
 function SectionHeading({ title, note }: { title: string; note?: ReactNode }) {
   return (
@@ -148,14 +148,7 @@ export default function Home() {
           </a>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Sections">
-            {[
-              ["Work", "#work"],
-              ["About", "#about"],
-              ["Activity", "#activity"],
-              ["Friends", "#friends"],
-              ["Credits", "/credit"],
-              ["Social", "#contact"],
-            ].map(([label, href]) => (
+            {sections.map(([label, href]) => (
               <a
                 key={href}
                 href={href}
@@ -226,7 +219,7 @@ export default function Home() {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute right-[9%] top-[46%] hidden items-end gap-2 md:flex"
+              className="pointer-events-none absolute right-[9%] top-[46%] hidden items-end gap-2 lg:flex"
             >
               <Parallax offset={14}>
                 <HeartCat size={72} rotate={-10} />
@@ -242,7 +235,7 @@ export default function Home() {
                 text="Small software,"
                 className="block"
                 stagger={0.07}
-                blur={6}
+                blur={2}
                 yOffset="20%"
               />
               <span className="block">
@@ -250,18 +243,18 @@ export default function Home() {
                   as="span"
                   text="built"
                   className="inline-block"
-                  delay={0.38}
+                  delay={0.16}
                   stagger={0.07}
-                  blur={6}
+                  blur={2}
                   yOffset="20%"
                 />
                 <TextReveal
                   as="span"
                   text="well."
                   className="ml-[0.16em] inline-block font-display italic tracking-[-0.03em] text-primary"
-                  delay={0.52}
+                  delay={0.26}
                   stagger={0.07}
-                  blur={6}
+                  blur={2}
                   yOffset="20%"
                 />
               </span>
@@ -298,15 +291,24 @@ export default function Home() {
             </Reveal>
           </div>
 
-          <Marquee
-            items={heroTicker}
-            label="What this site is about"
-            className="border-t-2 border-foreground/85 bg-secondary/60 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/80"
-          />
+          <nav
+            aria-label="Sections"
+            className="grid grid-cols-3 gap-px border-t-2 border-foreground/85 bg-border md:hidden"
+          >
+            {sections.map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                className="bg-secondary py-4 text-center font-mono text-[11px] uppercase tracking-widest transition-colors active:bg-foreground active:text-background"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
         </section>
 
         <section id="work" className="section-anchor mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
-          <SectionHeading title="Work" note="2 of my best work" />
+          <SectionHeading title="Work" note="Selected projects" />
           <WorkExplorer repos={repositories} />
         </section>
 

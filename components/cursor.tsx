@@ -1,87 +1,81 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { motion, useSpring } from "motion/react";
 
-/**
- * A quiet two-part cursor accent: a small ink dot that tracks tightly and a
- * soft ring that trails a beat behind it, swelling gently over anything
- * clickable. The native cursor stays visible, and this stays out of the way
- * entirely for touch and reduced-motion users.
- */
+const spring = { stiffness: 480, damping: 34, mass: 0.55 };
+
 export function CursorFollower() {
-  const reduce = useReducedMotion() ?? false;
-  const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [hot, setHot] = useState(false);
-
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-  // Tight dot, then a ring that eases in a beat later.
-  const dotX = useSpring(x, { stiffness: 1100, damping: 60, mass: 0.25 });
-  const dotY = useSpring(y, { stiffness: 1100, damping: 60, mass: 0.25 });
-  const ringX = useSpring(x, { stiffness: 220, damping: 28, mass: 0.6 });
-  const ringY = useSpring(y, { stiffness: 220, damping: 28, mass: 0.6 });
+  const x = useSpring(0, spring);
+  const y = useSpring(0, spring);
 
   useEffect(() => {
-    if (reduce) return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    setEnabled(true);
+    const media = window.matchMedia(
+      "(any-pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
+    let idle: number | undefined;
 
-    function onMove(event: PointerEvent) {
-      x.set(event.clientX);
-      y.set(event.clientY);
-      setVisible(true);
-      const target = event.target as Element | null;
-      setHot(!!target?.closest("a, button, [role='button'], input, textarea"));
-    }
-
-    function onLeave() {
+    function hide() {
+      window.clearTimeout(idle);
+      idle = undefined;
       setVisible(false);
     }
 
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerleave", onLeave);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerleave", onLeave);
-    };
-  }, [reduce, x, y]);
+    function move(event: PointerEvent) {
+      const target = event.target;
+      if (
+        !media.matches ||
+        event.pointerType !== "mouse" ||
+        event.buttons ||
+        !(target instanceof Element) ||
+        target.closest("input, textarea, select, [contenteditable], iframe")
+      ) {
+        hide();
+        return;
+      }
 
-  if (!enabled) return null;
+      // Start at the pointer on entry so the ring never flies across the page.
+      if (idle === undefined) {
+        x.jump(event.clientX);
+        y.jump(event.clientY);
+      } else {
+        x.set(event.clientX);
+        y.set(event.clientY);
+      }
+      setHot(!!target.closest("a[href], button:enabled, [role='button'], summary"));
+      setVisible(true);
+      window.clearTimeout(idle);
+      idle = window.setTimeout(hide, 900);
+    }
+
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("blur", hide);
+    window.addEventListener("scroll", hide, true);
+    window.addEventListener("keydown", hide);
+    document.addEventListener("pointerleave", hide);
+    media.addEventListener("change", hide);
+    return () => {
+      window.clearTimeout(idle);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("blur", hide);
+      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("keydown", hide);
+      document.removeEventListener("pointerleave", hide);
+      media.removeEventListener("change", hide);
+    };
+  }, [x, y]);
 
   return (
-    <motion.div
+    <motion.span
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[70] hidden md:block"
+      className="pointer-events-none fixed -left-3 -top-3 z-[70] size-6 rounded-full border border-foreground/30 data-[hot=true]:border-primary/70 data-[hot=true]:bg-primary/5"
+      data-hot={hot}
       initial={false}
-      animate={{ opacity: visible ? 1 : 0 }}
-      transition={{ duration: 0.25 }}
-    >
-      {/* Soft ring — the part that reacts */}
-      <motion.span
-        className="absolute rounded-full border border-foreground/35"
-        style={{ x: ringX, y: ringY }}
-        animate={{
-          width: hot ? 40 : 26,
-          height: hot ? 40 : 26,
-          marginLeft: hot ? -20 : -13,
-          marginTop: hot ? -20 : -13,
-        }}
-        transition={{ type: "spring", stiffness: 320, damping: 30 }}
-      />
-      {/* Ink dot — pinned to the pointer */}
-      <motion.span
-        className="absolute rounded-full bg-primary"
-        style={{ x: dotX, y: dotY }}
-        animate={{
-          width: hot ? 0 : 6,
-          height: hot ? 0 : 6,
-          marginLeft: -3,
-          marginTop: -3,
-        }}
-        transition={{ duration: 0.16 }}
-      />
-    </motion.div>
+      style={{ x, y }}
+      animate={{ opacity: visible ? 1 : 0, scale: hot ? 1.4 : 1 }}
+      transition={{ duration: 0.16, ease: "easeOut" }}
+    />
   );
 }
