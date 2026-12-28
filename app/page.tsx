@@ -16,13 +16,11 @@ import { CommandPalette } from "@/components/command-palette";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { WorkExplorer } from "@/components/work-explorer";
 import { Friends } from "@/components/friends";
-import { ChromaticTextReveal } from "@/components/motion/chromatic-text-reveal";
 import { Reveal } from "@/components/motion/reveal";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Parallax } from "@/components/motion/parallax";
 import { Counter } from "@/components/motion/counter";
 import { TiltCard } from "@/components/motion/tilt-card";
-import { Marquee } from "@/components/marquee";
 import { Stamp } from "@/components/stamp";
 import { BowtieCat, CheeringCat, DaisyCat, HeartCat, HuggingCats } from "trazo-stickers";
 import { githubContributions } from "@/lib/github-contributions";
@@ -83,7 +81,7 @@ const sections = [
   ["Social", "#contact"],
 ] as const;
 
-function SectionHeading({ title, note, sticker }: { title: string; note?: ReactNode; sticker?: ReactNode }) {
+function SectionHeading({ title, sticker }: { title: string; sticker?: ReactNode }) {
   return (
     <Reveal className="mb-10 flex flex-col gap-4 border-b-2 border-foreground/85 pb-5 sm:flex-row sm:items-end sm:justify-between">
       <h2 className="text-[clamp(2.1rem,5vw,3.4rem)] font-medium leading-[0.95] tracking-[-0.055em]">
@@ -106,11 +104,6 @@ function SectionHeading({ title, note, sticker }: { title: string; note?: ReactN
           </svg>
         )}
       </h2>
-      {note && (
-        <p className="max-w-sm font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-muted-foreground sm:text-right">
-          {note}
-        </p>
-      )}
     </Reveal>
   );
 }
@@ -219,9 +212,6 @@ export default function Home() {
                     Hello, I&apos;m Luhaidan Ibraheem 👋
                   </span>
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground">
-                  online as li productions
-                </span>
               </Reveal>
               <Reveal delay={0.5} className="hidden lg:block">
                 <Stamp className="text-foreground/80" />
@@ -244,10 +234,10 @@ export default function Home() {
               </Parallax>
             </div>
 
-            <h1 className="relative mt-10 max-w-[14ch] text-[clamp(2.75rem,9.5vw,7.75rem)] font-medium leading-[0.9] tracking-[-0.065em]">
+            <h1 aria-label="Web apps &amp; CLI tools" className="relative mt-10 max-w-[14ch] text-[clamp(2.75rem,9.5vw,7.75rem)] font-medium leading-[0.9] tracking-[-0.065em]">
               <TextReveal
                 as="span"
-                text="Small software,"
+                text="Web apps"
                 className="block"
                 stagger={0.07}
                 blur={2}
@@ -256,7 +246,7 @@ export default function Home() {
               <span className="block">
                 <TextReveal
                   as="span"
-                  text="built"
+                  text="&amp;"
                   className="inline-block"
                   delay={0.16}
                   stagger={0.07}
@@ -265,7 +255,7 @@ export default function Home() {
                 />
                 <TextReveal
                   as="span"
-                  text="well."
+                  text="CLI tools"
                   className="ml-[0.16em] inline-block font-display italic tracking-[-0.03em] text-primary"
                   delay={0.26}
                   stagger={0.07}
@@ -275,34 +265,10 @@ export default function Home() {
               </span>
             </h1>
 
-            <div className="@container relative mt-7 flex">
-              <ChromaticTextReveal
-                prefix="Built to feel"
-                words={["fast.", "obvious.", "alive."]}
-                startOnView={false}
-                className="font-medium tracking-[-0.04em] [font-size:clamp(1.3rem,6.5cqw,2.4rem)]"
-              />
-            </div>
-
-            <Reveal delay={0.15} className="relative">
-              <p className="mt-7 max-w-xl text-pretty text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-                I make random things on the internet. Most of them end up on GitHub.
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <BrutButton href="#work">
-                  See the work <ArrowUpRight className="size-4" />
-                </BrutButton>
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="link-underline inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground"
-                >
-                  github.com/goldstac
-                  <ArrowUpRight className="size-3.5" />
-                </a>
-              </div>
+            <Reveal delay={0.15} className="relative mt-9">
+              <BrutButton href="#work">
+                View projects <ArrowUpRight className="size-4" />
+              </BrutButton>
             </Reveal>
           </div>
 
@@ -323,8 +289,8 @@ export default function Home() {
         </section>
 
         <section id="work" className="section-anchor mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
-          <SectionHeading title="Work" note="Selected projects" />
-          <WorkExplorer repos={repositories} />
+          <SectionHeading title="Work" />
+          <WorkExplorer />
         </section>
 
         <section id="about" className="section-anchor border-y-2 border-foreground/85">
@@ -356,15 +322,10 @@ export default function Home() {
               <h2 className="text-[clamp(2.2rem,5vw,3.6rem)] font-medium leading-[0.95] tracking-[-0.05em]">
                 Hi, I&apos;m <span className="ink-signature relative inline-block font-display italic text-primary">Luhaidan</span>.
               </h2>
-              <div className="mt-6 max-w-lg space-y-4 text-[15px] leading-relaxed text-muted-foreground">
-                <p>
-                  I build for the web and the systems underneath it. I like software that does
-                  one thing well, loads fast, and feels obvious to use.
-                </p>
-              </div>
-              <div className="mt-8 w-fit border-2 border-foreground px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em]">
-                one thing · done well
-              </div>
+              <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+                I go by li productions online. One of my projects is SyntheraQr CLI,
+                a Rust tool for generating and previewing QR codes in the terminal.
+              </p>
             </Reveal>
           </div>
         </section>
@@ -378,7 +339,6 @@ export default function Home() {
         <section id="friends" className="section-anchor mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
           <SectionHeading
             title="Cool friends"
-            note="People worth following."
             sticker={<HuggingCats size={58} rotate={6} />}
           />
           <Friends />
@@ -457,22 +417,12 @@ export default function Home() {
       </main>
 
       <footer className="border-t-0">
-        <Marquee
-          items={["li productions", "random things on the internet", "made with curiosity", "see you around"]}
-          reverse
-          duration={75}
-          separator="★"
-          className="border-b-2 border-foreground/85 bg-primary/10 py-4 font-display text-[clamp(1.4rem,3.5vw,2.4rem)] italic tracking-[-0.03em] text-foreground/90"
-        />
         <div className="mx-auto max-w-[1180px] px-5 py-12 sm:px-8 sm:py-14">
           <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
             <Reveal>
               <a href="#top" className="text-2xl font-medium tracking-[-0.04em]">
                 li productions
               </a>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Random things on the internet.
-              </p>
             </Reveal>
             <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               <Link href="/credit" className="border-b-2 border-transparent pb-0.5 transition-colors hover:border-primary hover:text-foreground">
@@ -492,7 +442,6 @@ export default function Home() {
 
           <div className="mt-10 flex flex-col gap-2 border-t-2 border-foreground/85 pt-5 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <span>© 2026 Luhaidan Ibraheem</span>
-            <span>Made with curiosity</span>
           </div>
         </div>
       </footer>

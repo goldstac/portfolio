@@ -1,16 +1,14 @@
 import { ArrowUpRight } from "lucide-react";
-import type { Repository } from "@/lib/repositories";
 
-const SELECTED_REPOS = ["quran", "talon-apex-simulation"];
+const projects = [
+  { name: "synthera-qr-cli", url: "https://github.com/Synthera-Qr/synthera-qr-cli" },
+  { name: "talon-apex-simulation", url: "https://github.com/goldstac/talon-apex-simulation" },
+];
 
-export function WorkExplorer({ repos }: { repos: Repository[] }) {
-  const selected = SELECTED_REPOS.map((name) =>
-    repos.find((repo) => repo.name === name),
-  ).filter((repo): repo is Repository => Boolean(repo));
-
+export function WorkExplorer() {
   return (
     <div>
-      {selected.map((repo, index) => (
+      {projects.map((repo, index) => (
         <a
           key={repo.name}
           href={repo.url}

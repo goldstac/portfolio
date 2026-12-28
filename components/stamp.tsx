@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * asterisk in the middle. Pure SVG, so it stays crisp at any size.
  */
 export function Stamp({
-  text = "LI PRODUCTIONS ✦ BUILT TO FEEL ALIVE ✦",
+  text = "LI PRODUCTIONS ✦ LUHAIDAN IBRAHEEM ✦",
   size = 132,
   className,
 }: {
