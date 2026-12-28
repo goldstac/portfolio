@@ -288,11 +288,6 @@ body::after {
   to { offset-distance: 100%; }
 }
 
-@keyframes sun-turn {
-  from { transform: rotate(-90deg) scale(0.4); }
-  to { transform: rotate(0) scale(1); }
-}
-
 @keyframes draw-wave {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
@@ -304,15 +299,6 @@ body::after {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ink-sun {
-    animation: sun-turn 850ms cubic-bezier(.2,.8,.3,1) 150ms backwards;
-    transition: rotate 500ms ease-out;
-  }
-
-  .ink-sun:hover {
-    rotate: 90deg;
-  }
-
   .cat-orbit span {
     offset-distance: 0%;
     animation: orbit-lap 18s linear infinite;

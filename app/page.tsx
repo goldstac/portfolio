@@ -219,12 +219,7 @@ export default function Home() {
               aria-label="Hi, I’m Luhaidan Ibraheem."
               className="relative w-fit text-[clamp(3rem,17vw,8.5rem)] font-medium leading-[0.96] tracking-[-0.065em]"
             >
-              <span className="mb-4 flex items-center gap-3 text-[clamp(1.5rem,3vw,2.25rem)] leading-tight tracking-[-0.04em]">
-                <svg aria-hidden="true" viewBox="0 0 40 40" className="ink-sun size-9 shrink-0 text-primary">
-                  {Array.from({ length: 8 }, (_, i) => (
-                    <path key={i} d="M20 2v36" stroke="currentColor" strokeWidth="4" transform={`rotate(${i * 22.5} 20 20)`} />
-                  ))}
-                </svg>
+              <span className="mb-4 block text-[clamp(1.5rem,3vw,2.25rem)] leading-tight tracking-[-0.04em]">
                 Hi, I’m
               </span>
               <TextReveal
