@@ -19,7 +19,6 @@ import { WorkExplorer } from "@/components/work-explorer";
 import { Friends } from "@/components/friends";
 import { Reveal } from "@/components/motion/reveal";
 import { Magnetic } from "@/components/motion/magnetic";
-import { Counter } from "@/components/motion/counter";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { repositories } from "@/lib/repositories";
 
@@ -176,7 +175,7 @@ export default function Home() {
               <GithubIcon className="size-4" />
               <span className="inline-flex items-center gap-1 font-mono text-[10px] tabular-nums">
                 <Star className="size-3 fill-current" />
-                <Counter value={portfolioStars} duration={0.9} />
+                {portfolioStars}
               </span>
             </Button>
           </div>
