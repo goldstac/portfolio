@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PortfolioLink as Link } from "@/components/portfolio-link";
 import {
   DaisyCat,
   Dolphin,

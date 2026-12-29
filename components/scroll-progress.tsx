@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Progress } from "@/components/ui/progress";
+import { useEffect, useRef } from "react";
 
 export function ScrollProgress() {
-  const [value, setValue] = useState(0);
+  const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (CSS.supports("animation-timeline: scroll(root block)")) return;
+
     const update = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setValue(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+      const progress = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+      if (bar.current) bar.current.style.transform = `scaleX(${progress})`;
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -21,10 +23,6 @@ export function ScrollProgress() {
   }, []);
 
   return (
-    <Progress
-      value={value}
-      aria-label="Reading progress"
-      className="absolute inset-x-0 top-0 flex h-px gap-0 bg-transparent [&_[data-slot=progress-track]]:h-px [&_[data-slot=progress-track]]:rounded-none [&_[data-slot=progress-track]]:bg-transparent"
-    />
+    <div ref={bar} aria-hidden="true" className="reading-progress absolute inset-x-0 top-0 h-px origin-left bg-primary" />
   );
 }

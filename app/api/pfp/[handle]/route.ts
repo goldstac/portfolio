@@ -29,7 +29,7 @@ export async function GET(
         return new Response(body, {
           headers: {
             "content-type": response.headers.get("content-type") ?? "image/jpeg",
-            "cache-control": "public, max-age=86400, s-maxage=604800",
+            "cache-control": "public, max-age=604800, stale-while-revalidate=86400",
           },
         });
       }

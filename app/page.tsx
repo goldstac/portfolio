@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { PortfolioLink, RestorePosition } from "@/components/portfolio-link";
+import { CatOrbit } from "@/components/cat-orbit";
 import { ArrowUpRight, Star } from "lucide-react";
 import { GithubIcon } from "@/components/github-icon";
 import { XIcon } from "@/components/x-icon";
@@ -8,7 +9,7 @@ import { type ContactChannelItem } from "@/components/ui/contact-channels";
 import { ContactPanel } from "@/components/contact-panel";
 import { ServerRail, type DiscordServer } from "@/components/server-rail";
 import { Button } from "@/components/ui/button";
-import { GitHubCalendar } from "@/components/ui/github-map";
+import { Activity } from "@/components/activity";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { QuoteReveal } from "@/components/motion/quote-reveal";
 import { ThemeToggle } from "@/components/motion/theme-toggle";
@@ -22,7 +23,6 @@ import { Parallax } from "@/components/motion/parallax";
 import { Counter } from "@/components/motion/counter";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { BowtieCat, CheeringCat, DaisyCat, HeartCat, HuggingCats } from "trazo-stickers";
-import { githubContributions } from "@/lib/github-contributions";
 import { repositories } from "@/lib/repositories";
 
 const handle = "@LIProductions_";
@@ -137,6 +137,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b-2 border-foreground/85 bg-background/90 backdrop-blur-md">
+        <RestorePosition />
         <ScrollProgress />
         <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-4 px-5 sm:px-8">
           <a href="#top" className="group flex min-w-0 items-baseline gap-2.5">
@@ -148,13 +149,13 @@ export default function Home() {
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Sections">
             {sections.map(([label, href]) => (
-              <a
+              <PortfolioLink
                 key={href}
                 href={href}
                 className="border-2 border-transparent px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
               >
                 {label}
-              </a>
+              </PortfolioLink>
             ))}
           </nav>
 
@@ -196,10 +197,7 @@ export default function Home() {
               aria-hidden="true"
               className="pointer-events-none absolute right-[9%] top-[46%] hidden items-end gap-2 lg:flex"
             >
-              <div className="cat-orbit absolute inset-x-[-32%] inset-y-[-15%] -rotate-12 rounded-[50%] border border-foreground/30">
-                <span className="absolute size-3 rounded-full bg-primary" />
-                <span className="absolute size-2 rounded-full bg-foreground" />
-              </div>
+              <CatOrbit />
               <Parallax offset={14}>
                 <HeartCat size={72} rotate={-10} />
               </Parallax>
@@ -242,13 +240,13 @@ export default function Home() {
             className="grid grid-cols-3 gap-px border-t-2 border-foreground/85 bg-border md:hidden"
           >
             {sections.map(([label, href]) => (
-              <a
+              <PortfolioLink
                 key={href}
                 href={href}
                 className="bg-secondary py-4 text-center font-mono text-[11px] uppercase tracking-widest transition-colors active:bg-foreground active:text-background"
               >
                 {label}
-              </a>
+              </PortfolioLink>
             ))}
           </nav>
         </section>
@@ -265,7 +263,7 @@ export default function Home() {
                 <figure className="group min-w-0">
                   <div className="relative aspect-[4/5] overflow-hidden border-2 border-foreground bg-muted shadow-[10px_10px_0_0_var(--foreground)] transition-shadow duration-300 group-hover:shadow-[14px_14px_0_0_var(--foreground)]">
                     <Image
-                      src="/portrait.png"
+                      src="/portrait.webp"
                       alt="Luhaidan Ibraheem"
                       fill
                       sizes="(min-width: 640px) min(32vw, 260px), 200px"
@@ -296,7 +294,7 @@ export default function Home() {
 
         <section id="activity" className="section-anchor border-b-2 border-foreground/85">
           <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
-            <GitHubCalendar data={githubContributions} minWeeks={53} showCounts={false} />
+            <Activity />
           </div>
         </section>
 
@@ -384,9 +382,9 @@ export default function Home() {
               </a>
             </Reveal>
             <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-              <Link href="/credit" className="border-b-2 border-transparent pb-0.5 transition-colors hover:border-primary hover:text-foreground">
+              <PortfolioLink href="/credit" className="border-b-2 border-transparent pb-0.5 transition-colors hover:border-primary hover:text-foreground">
                 Credits
-              </Link>
+              </PortfolioLink>
               <a href={socialUrl} target="_blank" rel="noreferrer" className="border-b-2 border-transparent pb-0.5 transition-colors hover:border-primary hover:text-foreground">
                 X ↗
               </a>

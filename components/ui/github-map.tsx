@@ -610,6 +610,15 @@ function GitHubCalendarView({
   }, []);
 
   useEffect(() => {
+    if (!tooltipOpen) return;
+    const dismiss = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented) hideTooltip(true);
+    };
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [tooltipOpen, hideTooltip]);
+
+  useEffect(() => {
     if (!tooltipOpen || !tooltip?.pinned) return;
     const onPointerDown = (event: globalThis.PointerEvent) => {
       if (
@@ -766,10 +775,6 @@ function GitHubCalendarView({
 
   const onGridKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === "Escape") {
-        hideTooltip(true);
-        return;
-      }
       const hit = readButton(event.target);
       if (!hit) return;
       const { index } = hit;
@@ -802,7 +807,7 @@ function GitHubCalendarView({
       event.preventDefault();
       selectDay(next, true);
     },
-    [calendar.firstIndex, calendar.lastIndex, hideTooltip, selectDay],
+    [calendar.firstIndex, calendar.lastIndex, selectDay],
   );
 
   const activeSelectedIndex =
