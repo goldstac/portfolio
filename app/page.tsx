@@ -20,12 +20,13 @@ import { Friends } from "@/components/friends";
 import { Reveal } from "@/components/motion/reveal";
 import { Magnetic } from "@/components/motion/magnetic";
 import { TiltCard } from "@/components/motion/tilt-card";
-import { repositories } from "@/lib/repositories";
 
 const handle = "@LIProductions_";
 const socialUrl = "https://x.com/LIProductions_";
 const githubUrl = "https://github.com/goldstac";
 const repoUrl = "https://github.com/goldstac/portfolio";
+// GitHub snapshot from 2026-11-26.
+const portfolioStars: number = 3;
 
 const channels: ContactChannelItem[] = [
   {
@@ -128,8 +129,6 @@ function BrutButton({
 }
 
 export default function Home() {
-  const portfolioStars =
-    repositories.find((repo) => repo.name === "portfolio")?.stars ?? 0;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
