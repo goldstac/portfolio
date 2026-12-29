@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
+import { type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { useHoverBounds } from "@/components/motion/use-hover-bounds";
 import { cn } from "@/lib/utils";
 
 const SPRING = { stiffness: 240, damping: 18, mass: 0.4 };
@@ -22,27 +23,28 @@ export function Magnetic({
   strength?: number;
 }) {
   const reduce = useReducedMotion() ?? false;
-  const ref = useRef<HTMLSpanElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, SPRING);
   const sy = useSpring(y, SPRING);
 
+  const bounds = useHoverBounds();
+
   function onMove(event: ReactPointerEvent<HTMLSpanElement>) {
-    if (reduce || event.pointerType !== "mouse" || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
+    if (reduce || event.pointerType !== "mouse") return;
+    const rect = bounds.measure(event.currentTarget);
     x.set((event.clientX - (rect.left + rect.width / 2)) * strength);
     y.set((event.clientY - (rect.top + rect.height / 2)) * strength);
   }
 
   function onLeave() {
+    bounds.reset();
     x.set(0);
     y.set(0);
   }
 
   return (
     <motion.span
-      ref={ref}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={{ x: sx, y: sy }}

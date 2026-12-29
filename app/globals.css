@@ -324,3 +324,48 @@ body::after {
     animation-timeline: scroll(root block);
   }
 }
+
+@keyframes hero-drift {
+  from { transform: translateY(var(--drift)); }
+  to { transform: translateY(calc(-1 * var(--drift))); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-parallax {
+      animation: hero-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes name-rise {
+  from { transform: translateY(20%); filter: blur(2px); opacity: 0.6; }
+  to { transform: translateY(0); filter: blur(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name {
+    animation: name-rise 0.7s ease-out backwards;
+  }
+
+  .hero-name + .hero-name {
+    animation-delay: 140ms;
+  }
+}
+
+/* Reserve space until the browser measures each below-the-fold section. */
+#friends,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 36rem;
+}
+
+@media (width < 64rem) {
+  #friends { contain-intrinsic-block-size: auto 50rem; }
+  #contact { contain-intrinsic-block-size: auto 48rem; }
+}
+
+@media (width < 40rem) {
+  #friends { contain-intrinsic-block-size: auto 90rem; }
+}

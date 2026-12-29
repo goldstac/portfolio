@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useInView, useReducedMotion, type MotionStyle } from "motion/react";
-import { useRef } from "react";
+import { motion, useReducedMotion, type MotionStyle } from "motion/react";
+import { useState } from "react";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { EASE_IN_OUT } from "@/lib/ease";
 import { cn } from "@/lib/utils";
@@ -47,17 +47,24 @@ type QuoteRevealProps = {
  * the sweep latches after its first run — reload the page to see it again.
  */
 export function QuoteReveal({ text, sweepDelay = 2, className }: QuoteRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const [inView, setInView] = useState(false);
+  const [entered, setEntered] = useState(false);
   const reduce = useReducedMotion();
 
   return (
-    <div ref={ref} className={cn("relative", className)}>
+    <motion.div
+      className={cn("relative", className)}
+      viewport={{ amount: 0.4 }}
+      onViewportEnter={() => {
+        setInView(true);
+        setEntered(true);
+      }}
+      onViewportLeave={() => setInView(false)}
+    >
       <TextReveal
         as="span"
         text={text}
-        whileInView
-        once={false}
+        active={inView}
         stagger={0.07}
         blur={6}
         yOffset="25%"
@@ -71,14 +78,14 @@ export function QuoteReveal({ text, sweepDelay = 2, className }: QuoteRevealProp
             : { "--chromatic-sweep": SWEEP_START }
         }
         animate={{
-          "--chromatic-sweep": inView ? SWEEP_FINISH : SWEEP_START,
+          "--chromatic-sweep": entered ? SWEEP_FINISH : SWEEP_START,
         }}
         transition={{
           "--chromatic-sweep": reduce
             ? { duration: 0 }
             : {
                 duration: 1.2,
-                delay: inView ? sweepDelay : 0,
+                delay: entered ? sweepDelay : 0,
                 ease: EASE_IN_OUT,
               },
         }}
@@ -94,6 +101,6 @@ export function QuoteReveal({ text, sweepDelay = 2, className }: QuoteRevealProp
       >
         {text}
       </motion.span>
-    </div>
+    </motion.div>
   );
 }
