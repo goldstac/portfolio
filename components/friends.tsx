@@ -68,6 +68,7 @@ function FriendCard({
   index: number;
   reduce: boolean;
 }) {
+  const [entered, setEntered] = useState(false);
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
   const rotateX = useSpring(useTransform(py, [0, 1], [9, -9]), TILT_SPRING);
@@ -98,6 +99,7 @@ function FriendCard({
       initial={reduce ? false : { opacity: 0, y: 28, filter: "blur(12px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       whileHover={reduce ? undefined : { y: -8 }}
+      onViewportEnter={() => setEntered(true)}
       viewport={{ once: true, amount: 0.35 }}
       transition={{
         duration: 0.6,
@@ -161,7 +163,7 @@ function FriendCard({
               stagger={reduce ? 0 : 0.03}
               blur={6}
               yOffset="70%"
-              whileInView
+              active={reduce || entered}
               delay={reduce ? 0 : 0.45 + index * 0.1}
               className="text-lg font-medium tracking-[-0.03em] transition-colors duration-300 group-hover:text-primary"
             />
