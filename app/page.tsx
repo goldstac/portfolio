@@ -19,7 +19,6 @@ import { WorkExplorer } from "@/components/work-explorer";
 import { Friends } from "@/components/friends";
 import { Reveal } from "@/components/motion/reveal";
 import { Magnetic } from "@/components/motion/magnetic";
-import { Parallax } from "@/components/motion/parallax";
 import { Counter } from "@/components/motion/counter";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { repositories } from "@/lib/repositories";
@@ -197,12 +196,12 @@ export default function Home() {
               className="pointer-events-none absolute right-[9%] top-[46%] hidden items-end gap-2 lg:flex"
             >
               <CatOrbit />
-              <Parallax offset={14}>
+              <div className="hero-parallax [--drift:14px]">
                 <Image src="/stickers/heart-cat.svg" alt="" width={72} height={72} style={{ transform: "rotate(-10deg)" }} />
-              </Parallax>
-              <Parallax offset={24}>
+              </div>
+              <div className="hero-parallax [--drift:24px]">
                 <Image src="/stickers/daisy-cat.svg" alt="" width={78} height={78} style={{ transform: "rotate(7deg)" }} />
-              </Parallax>
+              </div>
             </div>
 
             <h1
