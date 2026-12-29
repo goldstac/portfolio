@@ -81,9 +81,9 @@ export function ServerRail({
                   <Image
                     src={server.icon}
                     alt={`${server.name} icon`}
-                    fill
-                    sizes="28px"
-                    className="object-cover"
+                    width={28}
+                    height={28}
+                    className="size-full object-cover"
                   />
                 ) : (
                   (server.letter ?? server.name.charAt(0)).toUpperCase()

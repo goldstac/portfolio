@@ -50,9 +50,9 @@ function FriendAvatar({ handle }: { handle: string }) {
       <Image
         src={`/api/pfp/${handle}`}
         alt={`${handle} on X`}
-        fill
-        sizes="64px"
-        className="object-cover"
+        width={64}
+        height={64}
+        className="size-full object-cover"
         onError={() => setFailed(true)}
       />
     </span>
