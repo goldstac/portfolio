@@ -12,6 +12,7 @@ import {
 import { ArrowUpRight } from "lucide-react";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { XIcon } from "@/components/x-icon";
+import { useHoverBounds } from "@/components/motion/use-hover-bounds";
 import { cn } from "@/lib/utils";
 
 export interface Friend {
@@ -74,10 +75,12 @@ function FriendCard({
   const rotateX = useSpring(useTransform(py, [0, 1], [9, -9]), TILT_SPRING);
   const rotateY = useSpring(useTransform(px, [0, 1], [-11, 11]), TILT_SPRING);
 
+  const bounds = useHoverBounds();
+
   function onMove(event: ReactPointerEvent<HTMLDivElement>) {
     // Touch drags scroll the page; only a real cursor should tip the card.
     if (event.pointerType !== "mouse") return;
-    const rect = event.currentTarget.getBoundingClientRect();
+    const rect = bounds.measure(event.currentTarget);
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
     px.set(x / rect.width);
@@ -87,6 +90,7 @@ function FriendCard({
   }
 
   function onLeave() {
+    bounds.reset();
     px.set(0.5);
     py.set(0.5);
   }
