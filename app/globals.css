@@ -353,3 +353,19 @@ body::after {
     animation-delay: 140ms;
   }
 }
+
+/* Reserve space until the browser measures each below-the-fold section. */
+#friends,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 36rem;
+}
+
+@media (width < 64rem) {
+  #friends { contain-intrinsic-block-size: auto 50rem; }
+  #contact { contain-intrinsic-block-size: auto 48rem; }
+}
+
+@media (width < 40rem) {
+  #friends { contain-intrinsic-block-size: auto 90rem; }
+}
