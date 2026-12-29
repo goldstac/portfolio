@@ -338,3 +338,18 @@ body::after {
     }
   }
 }
+
+@keyframes name-rise {
+  from { transform: translateY(20%); filter: blur(2px); opacity: 0.6; }
+  to { transform: translateY(0); filter: blur(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name {
+    animation: name-rise 0.7s ease-out backwards;
+  }
+
+  .hero-name + .hero-name {
+    animation-delay: 140ms;
+  }
+}

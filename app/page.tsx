@@ -10,7 +10,6 @@ import { ContactPanel } from "@/components/contact-panel";
 import { ServerRail, type DiscordServer } from "@/components/server-rail";
 import { Button } from "@/components/ui/button";
 import { Activity } from "@/components/activity";
-import { TextReveal } from "@/components/motion/text-reveal";
 import { QuoteReveal } from "@/components/motion/quote-reveal";
 import { ThemeToggle } from "@/components/motion/theme-toggle";
 import { CommandPalette } from "@/components/command-palette";
@@ -129,7 +128,6 @@ function BrutButton({
 }
 
 export default function Home() {
-
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b-2 border-foreground/85 bg-background/90 backdrop-blur-md">
@@ -209,19 +207,10 @@ export default function Home() {
               <span className="mb-4 block text-[clamp(1.5rem,3vw,2.25rem)] leading-tight tracking-[-0.04em]">
                 Hi, I’m
               </span>
-              <TextReveal
-                text="Luhaidan"
-                className="block"
-                blur={2}
-                yOffset="20%"
-              />
-              <TextReveal
-                text="Ibraheem."
-                className="block font-display italic tracking-[-0.04em] text-primary"
-                delay={0.14}
-                blur={2}
-                yOffset="20%"
-              />
+              <span className="hero-name block">Luhaidan</span>
+              <span className="hero-name block font-display italic tracking-[-0.04em] text-primary">
+                Ibraheem.
+              </span>
             </h1>
 
             <Reveal delay={0.15} className="relative mt-9">
