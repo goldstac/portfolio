@@ -22,7 +22,6 @@ import { Magnetic } from "@/components/motion/magnetic";
 import { Parallax } from "@/components/motion/parallax";
 import { Counter } from "@/components/motion/counter";
 import { TiltCard } from "@/components/motion/tilt-card";
-import { BowtieCat, CheeringCat, DaisyCat, HeartCat, HuggingCats } from "trazo-stickers";
 import { repositories } from "@/lib/repositories";
 
 const handle = "@LIProductions_";
@@ -199,10 +198,10 @@ export default function Home() {
             >
               <CatOrbit />
               <Parallax offset={14}>
-                <HeartCat size={72} rotate={-10} />
+                <Image src="/stickers/heart-cat.svg" alt="" width={72} height={72} style={{ transform: "rotate(-10deg)" }} />
               </Parallax>
               <Parallax offset={24}>
-                <DaisyCat size={78} rotate={7} />
+                <Image src="/stickers/daisy-cat.svg" alt="" width={78} height={78} style={{ transform: "rotate(7deg)" }} />
               </Parallax>
             </div>
 
@@ -270,7 +269,7 @@ export default function Home() {
                       className="object-cover object-center grayscale-[0.18] transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.015] group-hover:grayscale-0"
                     />
                     <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 motion-safe:transition-transform motion-safe:group-hover:-rotate-6">
-                      <BowtieCat size={52} rotate={-9} />
+                      <Image src="/stickers/bowtie-cat.svg" alt="" width={52} height={52} style={{ transform: "rotate(-9deg)" }} />
                     </span>
                   </div>
                   <figcaption className="mt-4 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
@@ -301,7 +300,7 @@ export default function Home() {
         <section id="friends" className="section-anchor mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
           <SectionHeading
             title="Cool friends"
-            sticker={<HuggingCats size={58} rotate={6} />}
+            sticker={<Image src="/stickers/hugging-cats.svg" alt="" width={58} height={58} style={{ transform: "rotate(6deg)" }} />}
           />
           <Friends />
         </section>
@@ -317,7 +316,7 @@ export default function Home() {
                   <h2 className="text-[clamp(2.7rem,7vw,5.5rem)] font-medium leading-[0.93] tracking-[-0.055em]">
                     Find me
                     <span aria-hidden="true" className="ml-3 inline-block align-middle motion-safe:transition-transform motion-safe:hover:rotate-12">
-                      <CheeringCat size={54} rotate={9} />
+                      <Image src="/stickers/cheering-cat.svg" alt="" width={54} height={54} style={{ transform: "rotate(9deg)" }} />
                     </span>
                     <br />
                     <span className="font-display italic text-primary">elsewhere.</span>
