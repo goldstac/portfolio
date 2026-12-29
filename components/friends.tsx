@@ -46,7 +46,7 @@ function FriendAvatar({ handle }: { handle: string }) {
   }
 
   return (
-    <span className="relative z-10 block size-16 shrink-0 overflow-hidden rounded-full bg-muted ring-1 ring-inset ring-border/70 transition-[box-shadow,transform] duration-500 ease-out group-hover:scale-[1.06] group-hover:ring-2 group-hover:ring-primary">
+    <span className="relative z-10 block size-16 shrink-0 overflow-hidden rounded-full bg-muted ring-1 ring-inset ring-border/70 transition-[box-shadow,transform] duration-500 ease-out motion-safe:group-hover:scale-[1.06] group-hover:ring-2 group-hover:ring-primary">
       <Image
         src={`/api/pfp/${handle}`}
         alt={`${handle} on X`}
@@ -109,8 +109,8 @@ function FriendCard({
       <div className="h-full [perspective:1000px]">
         <motion.div
           style={reduce ? undefined : { rotateX, rotateY }}
-          onPointerMove={onMove}
-          onPointerLeave={onLeave}
+          onPointerMove={reduce ? undefined : onMove}
+          onPointerLeave={reduce ? undefined : onLeave}
           className="relative h-full overflow-hidden border border-border/70 bg-card/40 p-5 transition-colors duration-300 group-hover:border-foreground/30 group-hover:bg-card sm:p-6"
         >
           {/* persimmon spotlight that tracks the cursor */}
@@ -122,7 +122,7 @@ function FriendCard({
           {/* one sheet of light sweeping across the card */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent opacity-0 transition-all duration-1000 ease-out group-hover:translate-x-[420%] group-hover:opacity-100"
+            className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent opacity-0 transition-all duration-1000 ease-out motion-safe:group-hover:translate-x-[420%] motion-safe:group-hover:opacity-100"
           />
 
           <div className="relative flex items-start justify-between gap-4">
@@ -158,11 +158,11 @@ function FriendCard({
             <TextReveal
               text={`@${handle}`}
               split="char"
-              stagger={0.03}
+              stagger={reduce ? 0 : 0.03}
               blur={6}
               yOffset="70%"
               whileInView
-              delay={0.45 + index * 0.1}
+              delay={reduce ? 0 : 0.45 + index * 0.1}
               className="text-lg font-medium tracking-[-0.03em] transition-colors duration-300 group-hover:text-primary"
             />
             <span className="mt-2 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground transition-colors duration-300 group-hover:text-foreground/70">
