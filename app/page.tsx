@@ -10,7 +10,7 @@ import { ContactPanel } from "@/components/contact-panel";
 import { ServerRail, type DiscordServer } from "@/components/server-rail";
 import { Button } from "@/components/ui/button";
 import { Activity } from "@/components/activity";
-import { QuoteReveal } from "@/components/motion/quote-reveal";
+import { DeferredQuote } from "@/components/deferred-quote";
 import { ThemeToggle } from "@/components/motion/theme-toggle";
 import { CommandPalette } from "@/components/command-palette";
 import { ScrollProgress } from "@/components/scroll-progress";
@@ -295,7 +295,7 @@ export default function Home() {
           id="contact"
           className="section-anchor border-t-2 border-foreground/85 bg-secondary/50"
         >
-          <div className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8 sm:py-20 sm:py-28">
+          <div className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8 sm:py-28">
             <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
               <div>
                 <Reveal>
@@ -331,7 +331,7 @@ export default function Home() {
           >
             “
           </span>
-          <div className="relative mx-auto grid max-w-[1180px] gap-10 px-5 py-14 sm:px-8 sm:py-20 sm:py-28 lg:grid-cols-[0.25fr_1fr] lg:gap-16">
+          <div className="relative mx-auto grid max-w-[1180px] gap-10 px-5 py-14 sm:px-8 sm:py-28 lg:grid-cols-[0.25fr_1fr] lg:gap-16">
             <div className="pt-2">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-background/55">
                 Words to keep
@@ -340,7 +340,7 @@ export default function Home() {
             </div>
             <div>
               <blockquote className="max-w-[19ch] font-display text-[clamp(2.5rem,6.4vw,5.5rem)] italic leading-[0.98] tracking-[-0.035em]">
-                <QuoteReveal text="“I have never regretted my silence, as for my speech I’ve regretted it many times.”" />
+                <DeferredQuote text="“I have never regretted my silence, as for my speech I’ve regretted it many times.”" />
               </blockquote>
               <div className="mt-10 flex items-center gap-4">
                 <span className="h-1 w-10 bg-primary" />
