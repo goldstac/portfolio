@@ -2,18 +2,9 @@
 
 import { useState, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { TextReveal } from "@/components/motion/text-reveal";
 import { XIcon } from "@/components/x-icon";
 import { useHoverBounds } from "@/components/motion/use-hover-bounds";
-import { cn } from "@/lib/utils";
 
 export interface Friend {
   /** X handle without the @ */
@@ -29,8 +20,6 @@ const FRIENDS: Friend[] = [
   { handle: "skullvension" },
 ];
 
-/** Loose enough to drift, tight enough to settle before the next move. */
-const TILT_SPRING = { stiffness: 150, damping: 18 };
 
 function FriendAvatar({ handle }: { handle: string }) {
   const [failed, setFailed] = useState(false);
@@ -60,64 +49,32 @@ function FriendAvatar({ handle }: { handle: string }) {
   );
 }
 
-function FriendCard({
-  handle,
-  index,
-  reduce,
-}: {
-  handle: string;
-  index: number;
-  reduce: boolean;
-}) {
-  const [entered, setEntered] = useState(false);
-  const px = useMotionValue(0.5);
-  const py = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(py, [0, 1], [9, -9]), TILT_SPRING);
-  const rotateY = useSpring(useTransform(px, [0, 1], [-11, 11]), TILT_SPRING);
-
+function FriendCard({ handle }: Friend) {
   const bounds = useHoverBounds();
 
   function onMove(event: ReactPointerEvent<HTMLDivElement>) {
-    // Touch drags scroll the page; only a real cursor should tip the card.
     if (event.pointerType !== "mouse") return;
+    if (!window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
     const rect = bounds.measure(event.currentTarget);
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-    px.set(x / rect.width);
-    py.set(y / rect.height);
-    event.currentTarget.style.setProperty("--spot-x", `${x}px`);
-    event.currentTarget.style.setProperty("--spot-y", `${y}px`);
-  }
-
-  function onLeave() {
-    bounds.reset();
-    px.set(0.5);
-    py.set(0.5);
+    const style = event.currentTarget.style;
+    style.setProperty("--spot-x", `${x}px`);
+    style.setProperty("--spot-y", `${y}px`);
+    style.setProperty("--tilt-x", `${9 - 18 * y / rect.height}deg`);
+    style.setProperty("--tilt-y", `${22 * x / rect.width - 11}deg`);
   }
 
   return (
-    <motion.a
+    <a
       href={`https://x.com/${handle}`}
       target="_blank"
       rel="noreferrer"
-      initial={reduce ? false : { opacity: 0, y: 28, filter: "blur(12px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      whileHover={reduce ? undefined : { y: -8 }}
-      onViewportEnter={() => setEntered(true)}
-      viewport={{ once: true, amount: 0.35 }}
-      transition={{
-        duration: 0.6,
-        delay: reduce ? 0 : index * 0.1,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="group block h-full"
+      className="section-reveal group block h-full"
     >
-      <div className="h-full [perspective:1000px]">
-        <motion.div
-          style={reduce ? undefined : { rotateX, rotateY }}
-          onPointerMove={reduce ? undefined : onMove}
-          onPointerLeave={reduce ? undefined : onLeave}
-          className="relative h-full overflow-hidden border border-border/70 bg-card/40 p-5 transition-colors duration-300 group-hover:border-foreground/30 group-hover:bg-card sm:p-6"
+      <div className="h-full [perspective:1000px]" onPointerMove={onMove} onPointerLeave={bounds.reset}>
+        <div
+          className="friend-card relative h-full overflow-hidden border border-border/70 bg-card/40 p-5 transition-colors duration-300 group-hover:border-foreground/30 group-hover:bg-card sm:p-6"
         >
           {/* persimmon spotlight that tracks the cursor */}
           <span
@@ -136,21 +93,12 @@ function FriendCard({
               {/* dashed orbit with a lit dot: swings around while hovered */}
               <span
                 aria-hidden="true"
-                className={cn(
-                  "pointer-events-none absolute -inset-3 rounded-full border border-dashed border-border/60 transition-colors duration-500 group-hover:border-primary/60",
-                  !reduce && "friend-orbit",
-                )}
+                className="friend-orbit pointer-events-none absolute -inset-3 rounded-full border border-dashed border-border/60 transition-colors duration-500 group-hover:border-primary/60"
               >
                 <span className="absolute left-1/2 top-0 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_12px_var(--primary)]" />
               </span>
 
-              {/* radar ping off the avatar on hover */}
-              {!reduce && (
-                <span
-                  aria-hidden="true"
-                  className="friend-ping pointer-events-none absolute inset-0 rounded-full border border-primary"
-                />
-              )}
+              <span aria-hidden="true" className="friend-ping pointer-events-none absolute inset-0 rounded-full border border-primary" />
 
               <FriendAvatar handle={handle} />
             </span>
@@ -161,34 +109,25 @@ function FriendCard({
           </div>
 
           <div className="relative mt-7">
-            <TextReveal
-              text={`@${handle}`}
-              split="char"
-              stagger={reduce ? 0 : 0.03}
-              blur={6}
-              yOffset="70%"
-              active={reduce || entered}
-              delay={reduce ? 0 : 0.45 + index * 0.1}
-              className="text-lg font-medium tracking-[-0.03em] transition-colors duration-300 group-hover:text-primary"
-            />
+            <span className="block text-lg font-medium tracking-[-0.03em] transition-colors duration-300 group-hover:text-primary">
+              @{handle}
+            </span>
             <span className="mt-2 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground transition-colors duration-300 group-hover:text-foreground/70">
               <XIcon className="size-2.5" />
               x.com/{handle}
             </span>
           </div>
-        </motion.div>
+        </div>
       </div>
-    </motion.a>
+    </a>
   );
 }
 
 export function Friends() {
-  const reduce = useReducedMotion() ?? false;
-
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {FRIENDS.map(({ handle }, index) => (
-        <FriendCard key={handle} handle={handle} index={index} reduce={reduce} />
+      {FRIENDS.map(({ handle }) => (
+        <FriendCard key={handle} handle={handle} />
       ))}
     </div>
   );

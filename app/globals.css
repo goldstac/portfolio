@@ -208,15 +208,6 @@ body::after {
   }
 }
 
-.friend-orbit {
-  animation: friend-orbit 14s linear infinite;
-  animation-play-state: paused;
-}
-
-.group:hover .friend-orbit {
-  animation-play-state: running;
-}
-
 @keyframes friend-ping {
   0% {
     transform: scale(1);
@@ -233,14 +224,21 @@ body::after {
   opacity: 0;
 }
 
-.group:hover .friend-ping {
-  animation: friend-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .friend-card {
+    transition: transform 180ms ease-out, background-color 300ms, border-color 300ms;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  .friend-orbit,
+  .group:hover .friend-card {
+    transform: translateY(-8px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  }
+
+  .group:hover .friend-orbit {
+    animation: friend-orbit 14s linear infinite;
+  }
+
   .group:hover .friend-ping {
-    animation: none;
+    animation: friend-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 }
 
