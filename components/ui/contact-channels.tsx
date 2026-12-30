@@ -2,7 +2,6 @@
 
 import { cn } from "@/lib/utils";
 import { ArrowRightIcon, Check, Copy } from "lucide-react";
-import { motion } from "motion/react";
 import {
   useCallback,
   useEffect,
@@ -127,21 +126,13 @@ export function ContactChannels({
         className,
       )}
     >
-      {items.map((item, idx) => {
+      {items.map((item) => {
         const isCopyAction = item.action === "copy";
         const isCopied = Boolean(copied[item.id]);
 
         const cellContent = (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.22,
-              delay: idx * 0.045,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="relative flex h-full items-center gap-3 overflow-hidden p-4 text-left transition-colors group-hover:bg-muted/10 group-focus-visible:bg-muted/10"
+          <div
+            className="section-reveal relative flex h-full items-center gap-3 overflow-hidden p-4 text-left transition-colors group-hover:bg-muted/10 group-focus-visible:bg-muted/10"
           >
             <div className="blueprint-bg pointer-events-none absolute inset-0 opacity-45 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
 
@@ -178,7 +169,7 @@ export function ContactChannels({
                 <ArrowRightIcon className="ml-auto size-3.5 text-muted-foreground/30 transition-transform group-hover:translate-x-0.5 group-hover:-rotate-45 group-hover:text-primary group-focus-visible:translate-x-0.5 group-focus-visible:-rotate-45 group-focus-visible:text-primary" />
               )}
             </div>
-          </motion.div>
+          </div>
         );
 
         if (isCopyAction) {

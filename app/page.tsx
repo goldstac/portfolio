@@ -10,7 +10,7 @@ import { ContactPanel } from "@/components/contact-panel";
 import { ServerRail, type DiscordServer } from "@/components/server-rail";
 import { Button } from "@/components/ui/button";
 import { Activity } from "@/components/activity";
-import { QuoteReveal } from "@/components/motion/quote-reveal";
+import { DeferredQuote } from "@/components/deferred-quote";
 import { ThemeToggle } from "@/components/motion/theme-toggle";
 import { CommandPalette } from "@/components/command-palette";
 import { ScrollProgress } from "@/components/scroll-progress";
@@ -133,15 +133,15 @@ export default function Home() {
       <header className="sticky top-0 z-40 border-b-2 border-foreground/85 bg-background/90 backdrop-blur-md">
         <RestorePosition />
         <ScrollProgress />
-        <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-4 px-5 sm:px-8">
-          <a href="#top" className="group flex min-w-0 items-baseline gap-2.5">
+        <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-3 px-4 sm:px-8">
+          <a href="#top" className="group flex min-w-0 items-baseline gap-2.5 max-lg:items-center max-lg:min-h-11">
             <span className="text-[15px] font-semibold tracking-[-0.02em]">luhaidan</span>
             <span className="hidden font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground transition-colors group-hover:text-primary sm:inline">
               li productions
             </span>
           </a>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Sections">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Sections">
             {sections.map(([label, href]) => (
               <PortfolioLink
                 key={href}
@@ -158,7 +158,7 @@ export default function Home() {
               variant="circle"
               start="top-right"
               iconClassName="size-4"
-              className="size-8 rounded-none border-2 border-foreground/20 text-muted-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+              className="size-11 lg:size-8 rounded-none border-2 border-foreground/20 text-muted-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
             />
             <CommandPalette />
             <Button
@@ -167,7 +167,7 @@ export default function Home() {
               nativeButton={false}
               render={<a href={repoUrl} target="_blank" rel="noreferrer" />}
               aria-label={`GitHub repository, ${portfolioStars} ${portfolioStars === 1 ? "star" : "stars"}`}
-              className="h-8 gap-1.5 rounded-none border-2 border-foreground/20 px-2.5 text-muted-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+              className="h-11 lg:h-8 gap-1.5 rounded-none border-2 border-foreground/20 px-2.5 text-muted-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
             >
               <GithubIcon className="size-4" />
               <span className="inline-flex items-center gap-1 font-mono text-[10px] tabular-nums">
@@ -181,7 +181,7 @@ export default function Home() {
 
       <main>
         <section id="top" className="section-anchor border-b-2 border-foreground/85">
-          <div className="relative mx-auto max-w-[1180px] px-5 py-16 sm:px-8 sm:py-24">
+          <div className="relative mx-auto max-w-[1180px] px-5 py-12 sm:px-8 sm:py-24">
             <div
               aria-hidden="true"
               className="blueprint-bg pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
@@ -202,7 +202,7 @@ export default function Home() {
 
             <h1
               aria-label="Hi, I’m Luhaidan Ibraheem."
-              className="relative w-fit text-[clamp(3rem,17vw,8.5rem)] font-medium leading-[0.96] tracking-[-0.065em]"
+              className="relative w-fit text-[clamp(3rem,16vw,8.5rem)] font-medium leading-[0.96] tracking-[-0.065em]"
             >
               <span className="mb-4 block text-[clamp(1.5rem,3vw,2.25rem)] leading-tight tracking-[-0.04em]">
                 Hi, I’m
@@ -213,16 +213,16 @@ export default function Home() {
               </span>
             </h1>
 
-            <Reveal delay={0.15} className="relative mt-9">
+            <div className="relative mt-9">
               <BrutButton href="#work">
                 View projects <ArrowUpRight className="size-4" />
               </BrutButton>
-            </Reveal>
+            </div>
           </div>
 
           <nav
             aria-label="Sections"
-            className="grid grid-cols-3 gap-px border-t-2 border-foreground/85 bg-border md:hidden"
+            className="grid grid-cols-3 gap-px border-t-2 border-foreground/85 bg-border lg:hidden"
           >
             {sections.map(([label, href]) => (
               <PortfolioLink
@@ -236,7 +236,7 @@ export default function Home() {
           </nav>
         </section>
 
-        <section id="work" className="section-anchor mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+        <section id="work" className="section-anchor mx-auto max-w-[1180px] px-5 py-14 sm:px-8 sm:py-20">
           <SectionHeading title="Work" />
           <WorkExplorer />
         </section>
@@ -266,7 +266,7 @@ export default function Home() {
               </TiltCard>
             </Reveal>
 
-            <Reveal delay={0.12} className="flex flex-col justify-center">
+            <Reveal className="flex flex-col justify-center">
               <h2 className="text-[clamp(1.875rem,4vw,2.75rem)] font-medium leading-[0.95] tracking-[-0.05em]">
                 Hi, I&apos;m <span className="ink-signature relative inline-block font-display italic text-primary">Luhaidan</span>.
               </h2>
@@ -278,12 +278,12 @@ export default function Home() {
         </section>
 
         <section id="activity" className="section-anchor border-b-2 border-foreground/85">
-          <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+          <div className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8 sm:py-20">
             <Activity />
           </div>
         </section>
 
-        <section id="friends" className="section-anchor mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+        <section id="friends" className="section-anchor mx-auto max-w-[1180px] px-5 py-14 sm:px-8 sm:py-20">
           <SectionHeading
             title="Cool friends"
             sticker={<Image src="/stickers/hugging-cats.svg" alt="" width={58} height={58} style={{ transform: "rotate(6deg)" }} />}
@@ -295,7 +295,7 @@ export default function Home() {
           id="contact"
           className="section-anchor border-t-2 border-foreground/85 bg-secondary/50"
         >
-          <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8 sm:py-28">
             <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
               <div>
                 <Reveal>
@@ -308,14 +308,14 @@ export default function Home() {
                     <span className="font-display italic text-primary">elsewhere.</span>
                   </h2>
                 </Reveal>
-                <Reveal delay={0.1}>
+                <Reveal>
                   <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground">
                     I like talking about software, tools, ideas, and whatever else is on your mind.
                   </p>
                 </Reveal>
               </div>
 
-              <Reveal delay={0.15} className="lg:pt-8">
+              <Reveal className="lg:pt-8">
                 <ContactPanel channels={channels} />
               </Reveal>
             </div>
@@ -331,7 +331,7 @@ export default function Home() {
           >
             “
           </span>
-          <div className="relative mx-auto grid max-w-[1180px] gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.25fr_1fr] lg:gap-16">
+          <div className="relative mx-auto grid max-w-[1180px] gap-10 px-5 py-14 sm:px-8 sm:py-28 lg:grid-cols-[0.25fr_1fr] lg:gap-16">
             <div className="pt-2">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-background/55">
                 Words to keep
@@ -340,7 +340,7 @@ export default function Home() {
             </div>
             <div>
               <blockquote className="max-w-[19ch] font-display text-[clamp(2.5rem,6.4vw,5.5rem)] italic leading-[0.98] tracking-[-0.035em]">
-                <QuoteReveal text="“I have never regretted my silence, as for my speech I’ve regretted it many times.”" />
+                <DeferredQuote text="“I have never regretted my silence, as for my speech I’ve regretted it many times.”" />
               </blockquote>
               <div className="mt-10 flex items-center gap-4">
                 <span className="h-1 w-10 bg-primary" />
@@ -360,13 +360,13 @@ export default function Home() {
 
       <footer className="border-t-0">
         <div className="mx-auto max-w-[1180px] px-5 py-12 sm:px-8 sm:py-14">
-          <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <Reveal>
-              <a href="#top" className="text-2xl font-medium tracking-[-0.04em]">
+              <a href="#top" className="inline-flex min-h-11 items-center lg:min-h-0 text-2xl font-medium tracking-[-0.04em]">
                 li productions
               </a>
             </Reveal>
-            <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+            <nav aria-label="Footer" className="grid grid-cols-2 gap-2 sm:grid-cols-4 font-mono text-[11px] max-lg:[&>a]:flex max-lg:[&>a]:min-h-11 max-lg:[&>a]:items-center lg:flex lg:flex-wrap lg:items-center lg:gap-x-6 lg:gap-y-3 lg:text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               <PortfolioLink href="/credit" className="border-b-2 border-transparent pb-0.5 transition-colors hover:border-primary hover:text-foreground">
                 Credits
               </PortfolioLink>

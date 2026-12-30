@@ -208,15 +208,6 @@ body::after {
   }
 }
 
-.friend-orbit {
-  animation: friend-orbit 14s linear infinite;
-  animation-play-state: paused;
-}
-
-.group:hover .friend-orbit {
-  animation-play-state: running;
-}
-
 @keyframes friend-ping {
   0% {
     transform: scale(1);
@@ -233,14 +224,21 @@ body::after {
   opacity: 0;
 }
 
-.group:hover .friend-ping {
-  animation: friend-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .friend-card {
+    transition: transform 180ms ease-out, background-color 300ms, border-color 300ms;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  .friend-orbit,
+  .group:hover .friend-card {
+    transform: translateY(-8px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  }
+
+  .group:hover .friend-orbit {
+    animation: friend-orbit 14s linear infinite;
+  }
+
   .group:hover .friend-ping {
-    animation: none;
+    animation: friend-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 }
 
@@ -340,8 +338,8 @@ body::after {
 }
 
 @keyframes name-rise {
-  from { transform: translateY(20%); filter: blur(2px); opacity: 0.6; }
-  to { transform: translateY(0); filter: blur(0); opacity: 1; }
+  from { transform: translateY(20%); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -368,4 +366,20 @@ body::after {
 
 @media (width < 40rem) {
   #friends { contain-intrinsic-block-size: auto 90rem; }
+}
+
+/* Keep content visible without JS, scroll timelines or motion preferences. */
+@keyframes section-rise {
+  from { opacity: 0.5; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .section-reveal {
+      animation: section-rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
 }

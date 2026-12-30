@@ -1,11 +1,9 @@
 "use client";
 
-import { useRef } from "react";
-import { useInView } from "motion/react";
+import { useVisibility } from "./motion/use-visibility";
 
 export function CatOrbit() {
-  const ref = useRef<HTMLDivElement>(null);
-  const visible = useInView(ref);
+  const { ref, visible } = useVisibility();
   return (
     <div
       ref={ref}

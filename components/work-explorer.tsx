@@ -14,13 +14,13 @@ export function WorkExplorer() {
           href={repo.url}
           target="_blank"
           rel="noreferrer"
-          className="group grid grid-cols-[2rem_1fr_auto] items-start gap-3 border-b border-border/60 py-4 transition-colors hover:border-foreground/30 sm:grid-cols-[2.75rem_1fr_1.5rem] sm:gap-4 sm:py-5"
+          className="group grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-start gap-2 border-b border-border/60 py-4 transition-colors hover:border-foreground/30 sm:grid-cols-[2.75rem_1fr_1.5rem] sm:gap-4 sm:py-5"
         >
           <span className="pt-1.5 font-mono text-[10px] tracking-[0.12em] text-muted-foreground">
             {String(index + 1).padStart(2, "0")}
           </span>
 
-          <span className="min-w-0 text-[17px] font-medium tracking-[-0.02em] transition-colors group-hover:text-primary sm:text-lg">
+          <span className="min-w-0 wrap-anywhere text-[17px] font-medium tracking-[-0.02em] transition-colors group-hover:text-primary sm:text-lg">
             {repo.name}
           </span>
 

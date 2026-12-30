@@ -2,10 +2,8 @@
 // beui.dev/components/motion/theme-toggle
 
 import { Moon, Sun } from "lucide-react";
-import { useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
 import { type ComponentPropsWithoutRef, useEffect, useState } from "react";
-import { ActionSwapIcon } from "@/components/motion/action-swap";
 import { EASE_OUT_CSS } from "@/lib/ease";
 import { useMessages } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -145,7 +143,6 @@ export function useThemeToggle({
   start?: RectStart;
 } = {}) {
   const { setTheme, resolvedTheme } = useTheme();
-  const reduce = useReducedMotion() ?? false;
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   useEffect(() => {
@@ -160,7 +157,7 @@ export function useThemeToggle({
   const toggle = () => {
     const next = isDark ? "light" : "dark";
 
-    if (reduce || !("startViewTransition" in document)) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("startViewTransition" in document)) {
       setTheme(next);
       return;
     }
@@ -212,17 +209,7 @@ export function ThemeToggle({
       {...rest}
     >
       {mounted ? (
-        <ActionSwapIcon
-          value={isDark ? "dark" : "light"}
-          animation="blur"
-          className={iconClassName}
-        >
-          {isDark ? (
-            <Sun className={iconClassName} />
-          ) : (
-            <Moon className={iconClassName} />
-          )}
-        </ActionSwapIcon>
+        isDark ? <Sun className={iconClassName} /> : <Moon className={iconClassName} />
       ) : (
         <span className={iconClassName} aria-hidden="true" />
       )}

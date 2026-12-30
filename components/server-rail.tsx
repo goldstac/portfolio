@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { DiscordIcon } from "@/components/discord-icon";
 import { cn } from "@/lib/utils";
@@ -39,8 +36,6 @@ export function ServerRail({
   label?: string;
   className?: string;
 }) {
-  const reduce = useReducedMotion() ?? false;
-
   return (
     <div className={cn("flex flex-wrap items-center gap-x-5 gap-y-3", className)}>
       <span className="mono-label flex min-w-0 items-center gap-2">
@@ -49,23 +44,15 @@ export function ServerRail({
       </span>
 
       <div className="flex flex-wrap items-center gap-2.5">
-        {servers.map((server, index) => (
-          <motion.a
+        {servers.map((server) => (
+          <a
             key={server.name}
             href={server.href}
             target="_blank"
             rel="noreferrer"
             aria-label={`${server.name} on Discord`}
             title={server.members !== undefined ? `${formatCount(server.members)} members` : undefined}
-            initial={reduce ? false : { opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{
-              duration: 0.4,
-              delay: reduce ? 0 : index * 0.08,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="group flex items-center gap-2.5 border border-foreground/20 py-1.5 pl-1.5 pr-2.5 transition-colors duration-200 hover:bg-foreground hover:text-background sm:pr-3"
+            className="section-reveal group flex min-h-11 items-center gap-2.5 border border-foreground/20 py-1.5 pl-1.5 pr-2.5 transition-colors duration-200 hover:bg-foreground hover:text-background sm:pr-3"
           >
             <span className="relative block size-7 shrink-0">
               <span
@@ -108,7 +95,7 @@ export function ServerRail({
             )}
 
             <ArrowUpRight className="size-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-hover:text-background" />
-          </motion.a>
+          </a>
         ))}
       </div>
     </div>
