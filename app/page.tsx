@@ -213,11 +213,11 @@ export default function Home() {
               </span>
             </h1>
 
-            <Reveal delay={0.15} className="relative mt-9">
+            <div className="relative mt-9">
               <BrutButton href="#work">
                 View projects <ArrowUpRight className="size-4" />
               </BrutButton>
-            </Reveal>
+            </div>
           </div>
 
           <nav
@@ -266,7 +266,7 @@ export default function Home() {
               </TiltCard>
             </Reveal>
 
-            <Reveal delay={0.12} className="flex flex-col justify-center">
+            <Reveal className="flex flex-col justify-center">
               <h2 className="text-[clamp(1.875rem,4vw,2.75rem)] font-medium leading-[0.95] tracking-[-0.05em]">
                 Hi, I&apos;m <span className="ink-signature relative inline-block font-display italic text-primary">Luhaidan</span>.
               </h2>
@@ -308,14 +308,14 @@ export default function Home() {
                     <span className="font-display italic text-primary">elsewhere.</span>
                   </h2>
                 </Reveal>
-                <Reveal delay={0.1}>
+                <Reveal>
                   <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground">
                     I like talking about software, tools, ideas, and whatever else is on your mind.
                   </p>
                 </Reveal>
               </div>
 
-              <Reveal delay={0.15} className="lg:pt-8">
+              <Reveal className="lg:pt-8">
                 <ContactPanel channels={channels} />
               </Reveal>
             </div>
