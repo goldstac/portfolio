@@ -181,7 +181,7 @@ export default function Home() {
 
       <main>
         <section id="top" className="section-anchor border-b-2 border-foreground/85">
-          <div className="relative mx-auto max-w-[1180px] px-5 py-16 sm:px-8 sm:py-24">
+          <div className="relative mx-auto max-w-[1180px] px-5 py-12 sm:px-8 sm:py-24">
             <div
               aria-hidden="true"
               className="blueprint-bg pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
@@ -202,7 +202,7 @@ export default function Home() {
 
             <h1
               aria-label="Hi, I’m Luhaidan Ibraheem."
-              className="relative w-fit text-[clamp(3rem,17vw,8.5rem)] font-medium leading-[0.96] tracking-[-0.065em]"
+              className="relative w-fit text-[clamp(3rem,16vw,8.5rem)] font-medium leading-[0.96] tracking-[-0.065em]"
             >
               <span className="mb-4 block text-[clamp(1.5rem,3vw,2.25rem)] leading-tight tracking-[-0.04em]">
                 Hi, I’m
@@ -236,7 +236,7 @@ export default function Home() {
           </nav>
         </section>
 
-        <section id="work" className="section-anchor mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+        <section id="work" className="section-anchor mx-auto max-w-[1180px] px-5 py-14 sm:px-8 sm:py-20">
           <SectionHeading title="Work" />
           <WorkExplorer />
         </section>
@@ -278,12 +278,12 @@ export default function Home() {
         </section>
 
         <section id="activity" className="section-anchor border-b-2 border-foreground/85">
-          <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+          <div className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8 sm:py-20">
             <Activity />
           </div>
         </section>
 
-        <section id="friends" className="section-anchor mx-auto max-w-[1180px] px-5 py-20 sm:px-8">
+        <section id="friends" className="section-anchor mx-auto max-w-[1180px] px-5 py-14 sm:px-8 sm:py-20">
           <SectionHeading
             title="Cool friends"
             sticker={<Image src="/stickers/hugging-cats.svg" alt="" width={58} height={58} style={{ transform: "rotate(6deg)" }} />}
@@ -295,7 +295,7 @@ export default function Home() {
           id="contact"
           className="section-anchor border-t-2 border-foreground/85 bg-secondary/50"
         >
-          <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8 sm:py-20 sm:py-28">
             <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
               <div>
                 <Reveal>
@@ -331,7 +331,7 @@ export default function Home() {
           >
             “
           </span>
-          <div className="relative mx-auto grid max-w-[1180px] gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.25fr_1fr] lg:gap-16">
+          <div className="relative mx-auto grid max-w-[1180px] gap-10 px-5 py-14 sm:px-8 sm:py-20 sm:py-28 lg:grid-cols-[0.25fr_1fr] lg:gap-16">
             <div className="pt-2">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-background/55">
                 Words to keep
