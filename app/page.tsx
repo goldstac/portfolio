@@ -360,13 +360,13 @@ export default function Home() {
 
       <footer className="border-t-0">
         <div className="mx-auto max-w-[1180px] px-5 py-12 sm:px-8 sm:py-14">
-          <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <Reveal>
-              <a href="#top" className="inline-flex min-h-11 items-center sm:min-h-0 text-2xl font-medium tracking-[-0.04em]">
+              <a href="#top" className="inline-flex min-h-11 items-center lg:min-h-0 text-2xl font-medium tracking-[-0.04em]">
                 li productions
               </a>
             </Reveal>
-            <nav aria-label="Footer" className="grid grid-cols-2 gap-2 font-mono text-[11px] max-sm:[&>a]:flex max-sm:[&>a]:min-h-11 max-sm:[&>a]:items-center sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3 sm:text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+            <nav aria-label="Footer" className="grid grid-cols-2 gap-2 sm:grid-cols-4 font-mono text-[11px] max-lg:[&>a]:flex max-lg:[&>a]:min-h-11 max-lg:[&>a]:items-center lg:flex lg:flex-wrap lg:items-center lg:gap-x-6 lg:gap-y-3 lg:text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               <PortfolioLink href="/credit" className="border-b-2 border-transparent pb-0.5 transition-colors hover:border-primary hover:text-foreground">
                 Credits
               </PortfolioLink>
