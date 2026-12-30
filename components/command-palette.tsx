@@ -32,7 +32,7 @@ export function CommandPalette() {
           setLoaded(true);
           setOpen(true);
         }}
-        className="h-8 gap-1.5 rounded-full border border-border/70 px-2 text-[10px] text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
+        className="h-11 min-w-11 lg:h-8 lg:min-w-0 gap-1.5 rounded-full border border-border/70 px-2 text-[10px] text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
         aria-label="Open command palette"
       >
         <CommandIcon className="size-3.5" />

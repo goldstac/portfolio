@@ -133,15 +133,15 @@ export default function Home() {
       <header className="sticky top-0 z-40 border-b-2 border-foreground/85 bg-background/90 backdrop-blur-md">
         <RestorePosition />
         <ScrollProgress />
-        <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-4 px-5 sm:px-8">
-          <a href="#top" className="group flex min-w-0 items-baseline gap-2.5">
+        <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-3 px-4 sm:px-8">
+          <a href="#top" className="group flex min-w-0 items-baseline gap-2.5 max-lg:items-center max-lg:min-h-11">
             <span className="text-[15px] font-semibold tracking-[-0.02em]">luhaidan</span>
             <span className="hidden font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground transition-colors group-hover:text-primary sm:inline">
               li productions
             </span>
           </a>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Sections">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Sections">
             {sections.map(([label, href]) => (
               <PortfolioLink
                 key={href}
@@ -158,7 +158,7 @@ export default function Home() {
               variant="circle"
               start="top-right"
               iconClassName="size-4"
-              className="size-8 rounded-none border-2 border-foreground/20 text-muted-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+              className="size-11 lg:size-8 rounded-none border-2 border-foreground/20 text-muted-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
             />
             <CommandPalette />
             <Button
@@ -167,7 +167,7 @@ export default function Home() {
               nativeButton={false}
               render={<a href={repoUrl} target="_blank" rel="noreferrer" />}
               aria-label={`GitHub repository, ${portfolioStars} ${portfolioStars === 1 ? "star" : "stars"}`}
-              className="h-8 gap-1.5 rounded-none border-2 border-foreground/20 px-2.5 text-muted-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+              className="h-11 lg:h-8 gap-1.5 rounded-none border-2 border-foreground/20 px-2.5 text-muted-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
             >
               <GithubIcon className="size-4" />
               <span className="inline-flex items-center gap-1 font-mono text-[10px] tabular-nums">
@@ -222,7 +222,7 @@ export default function Home() {
 
           <nav
             aria-label="Sections"
-            className="grid grid-cols-3 gap-px border-t-2 border-foreground/85 bg-border md:hidden"
+            className="grid grid-cols-3 gap-px border-t-2 border-foreground/85 bg-border lg:hidden"
           >
             {sections.map(([label, href]) => (
               <PortfolioLink
